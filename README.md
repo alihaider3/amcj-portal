@@ -1,6 +1,8 @@
 # Army Medical College Jashore (AMCJ) — Portal
 
-A complete, fully responsive static portal for **Army Medical College Jashore** — *Towards Excellence* — built with **Astro + TypeScript + Tailwind CSS (v4 utility layer)**, local fonts and local optimised imagery. Its visual language follows the supplied front-page reference: aurora gradient backdrop, solid opaque surface cards with outline borders, cinematic photographic hero with fluid canvas motion, serif editorial headings, sage/forest green surfaces, brass accents and a full light/dark theme — applied consistently across every inner page through `src/styles/reference.css`.
+**Current version:** `v23 — Glass Aurora Edition` (see [`CHANGELOG.md`](./CHANGELOG.md) for full details).
+
+A complete, fully responsive static portal for **Army Medical College Jashore** — *Towards Excellence* — built with **Astro + TypeScript + Tailwind CSS (v4 utility layer)**, local fonts and local optimised imagery. Its visual language follows the supplied glass demo: animated green fog aurora backdrop, frosted translucent glass cards with soft white borders and green shadows, cinematic photographic hero with fluid canvas motion, serif editorial headings, forest green + brass accents, deep dark panels/footer and a black + green-fog dark theme — applied consistently across every inner page through `src/styles/reference.css`.
 
 > **Demonstration portal.** This is a static front-end project. Forms validate, autosave and generate reference receipts entirely in the browser — no server, database, authentication or form delivery is included, and nothing is transmitted to AMCJ or any third party. Always verify admission, fee, recognition and recruitment details with the official college administration or [amcj.edu.bd](https://amcj.edu.bd).
 >
