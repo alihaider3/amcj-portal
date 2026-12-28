@@ -1,5 +1,26 @@
 # AMCJ Portal — Version History
 
+## v24.0 — Dedicated Journal & Magazine page
+**Date:** 28 December 2026
+
+### Added
+- **New `/publications/` page ("Journal, Magazine & Publications")** with:
+  - Hero introducing JAMCJ and the annual College Magazine, with quick highlight strip.
+  - **JAMCJ section:** about the journal, 3 focus-area cards with detail modals/downloads, and 6 manuscript categories.
+  - **Author guidelines:** 6-step submission process, manuscript checklist, mentoring/IERB support and downloadable author guidelines.
+  - **College Magazine section:** 6 magazine sections, contribution guidance, 4-step annual cycle and downloadable contributor guide.
+  - **Related resources:** 6 cards linking research/IERB, e-library, question bank, medical media, photo gallery and academics JAMCJ tab.
+  - **Editorial desk CTA** with email contact and demo disclaimer.
+- Added `public/downloads/amcj-jamcj-author-guidelines.txt` and `amcj-college-magazine-contributor-guide.txt`.
+- Added the page to footer Explore, mobile drawer, search index and directory; updated links from the home JAMCJ card, academics JAMCJ tab, student-life publications card and directory entries.
+
+### Verified
+- Layout/overflow audit all 10 pages at 320–1280px: **0 issues**.
+- Journal and resource detail modals open correctly; download links resolve.
+- `npm run check`: 0 errors, 0 warnings, 0 hints · build: 10 pages.
+
+---
+
 ## v23.5 — Under-construction status on teaching hospital & department cards
 **Date:** 28 December 2026
 

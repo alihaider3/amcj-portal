@@ -1,0 +1,539 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { journals, libraryResources, site } from '../data/site';
+
+const journalGuideline = libraryResources.find((resource) => resource.type === 'Journal');
+const publicationsJson = JSON.stringify({
+  journals,
+  libraryResources: journalGuideline ? [journalGuideline] : [],
+}).replace(/</g, '\\u003c');
+
+const manuscriptTypes = [
+  {
+    icon: 'microscope',
+    title: 'Original research',
+    meta: 'Up to 3,000 words · structured abstract',
+    desc: 'Prospective or retrospective clinical studies, audits, laboratory work and field epidemiology with clear methods and ethical approval.',
+  },
+  {
+    icon: 'book-open',
+    title: 'Review article',
+    meta: 'Up to 4,000 words · narrative or systematic',
+    desc: 'Focused syntheses of current evidence that help students and clinicians understand a topic relevant to Bangladesh and the region.',
+  },
+  {
+    icon: 'file-text',
+    title: 'Case series & case report',
+    meta: 'Up to 1,500 words · consent required',
+    desc: 'Clinically instructive cases or small series with a concise discussion of diagnostic reasoning and management lessons.',
+  },
+  {
+    icon: 'graduation-cap',
+    title: 'Medical education & assessment',
+    meta: 'Up to 2,500 words · MEU collaboration',
+    desc: 'Curriculum innovations, OSCE design, feedback practices, simulation and student mentoring experiences from AMCJ.',
+  },
+  {
+    icon: 'pulse',
+    title: 'Short communication',
+    meta: 'Up to 1,000 words · 1 table or figure',
+    desc: 'Preliminary findings, quality improvement projects, antimicrobial stewardship updates and brief clinical observations.',
+  },
+  {
+    icon: 'users',
+    title: 'Student viewpoint & essay',
+    meta: 'Up to 1,200 words · faculty mentor',
+    desc: 'Reflective writing on medical education, ethics, public health and campus life, supported by a faculty mentor.',
+  },
+];
+
+const submissionSteps = [
+  { n: '01', title: 'Prepare manuscript', text: 'Use the JAMCJ structure: title page, structured abstract, keywords, main text, references and figures/tables.' },
+  { n: '02', title: 'Ethics & consent', text: 'Obtain Institutional Ethical Review Board (IERB) clearance for research involving people or their data. Use written consent for case reports.' },
+  { n: '03', title: 'Submit to editorial desk', text: 'Email the manuscript, signed cover letter and ethics/consent documents to the editorial desk through the college administration.' },
+  { n: '04', title: 'Editorial screening', text: 'The editorial team checks scope, formatting, similarity and ethics documents before sending eligible work for peer review.' },
+  { n: '05', title: 'Peer review & revision', text: 'Reviewers assess originality, methods and clinical relevance. Authors respond to comments point by point in the revision.' },
+  { n: '06', title: 'Publication & archive', text: 'Accepted articles are edited, proofread and published in the next JAMCJ issue with a permanent place in the journal archive.' },
+];
+
+const magazineSections = [
+  { icon: 'file-text', title: 'Clinical chronicles', desc: 'Interesting ward moments, patient safety reflections and lessons from clinical rotations.' },
+  { icon: 'book-open', title: 'Literary & creative writing', desc: 'Poetry, short stories, essays and translations written by students, faculty and alumni.' },
+  { icon: 'heart', title: 'Campus & cultural life', desc: 'Festivals, sports, cultural evenings, debating and service activities from around the cantonment campus.' },
+  { icon: 'camera', title: 'Photography & art', desc: 'Campus photography, medical illustrations, sketches, posters and cover-art submissions.' },
+  { icon: 'award', title: 'Achievements & alumni notes', desc: 'Student and faculty recognitions, research presentations, graduations and alumni updates.' },
+  { icon: 'users', title: 'Batch tributes & farewells', desc: 'Batch reflections, farewell notes, orientation memories and messages for incoming students.' },
+];
+
+const magazineCycle = [
+  { n: '01', title: 'Call for contributions', text: 'The editorial desk opens submissions for prose, poetry, art, photography and campus reports.' },
+  { n: '02', title: 'Review & editing', text: 'Student editors and faculty advisors review submissions, suggest edits and group pieces by section.' },
+  { n: '03', title: 'Design & proofread', text: 'Layout, illustrations and page proofs are prepared, then checked by contributors and editors.' },
+  { n: '04', title: 'Launch & archive', text: 'The annual magazine is released on campus and a digital summary is added to this page.' },
+];
+
+const relatedLinks = [
+  { title: 'Research & IERB', href: '/student-life/#research', desc: 'Research areas, faculty mentorship and Institutional Ethical Review Board guidance.', icon: 'microscope' },
+  { title: 'E-library', href: '/academics/#e-library', desc: 'Atlases, manuals, guides and journal author-guideline summaries.', icon: 'layers' },
+  { title: 'BUP question bank', href: '/academics/#question-bank', desc: 'Curated revision prompts across all four MBBS professional phases.', icon: 'book-open' },
+  { title: 'Medical media archive', href: '/media/#video-gallery', desc: 'Campus reels, lab demonstrations and seminar recordings.', icon: 'video' },
+  { title: 'Photo gallery', href: '/media/#photo-gallery', desc: 'Filterable archive of campus, hospital, laboratory and event photographs.', icon: 'camera' },
+  { title: 'Academics · JAMCJ tab', href: '/academics/#jamcj', desc: 'The journal focus areas alongside the MBBS curriculum and e-library.', icon: 'graduation-cap' },
+];
+---
+
+<BaseLayout
+  title="Journal, Magazine & Publications"
+  description="Explore the Journal of Army Medical College Jashore (JAMCJ), the annual AMCJ College Magazine, manuscript categories, author guidelines, submission steps, editorial desk contact and related research resources."
+>
+  <PageHero
+    eyebrow="Research · Writing · Student voices"
+    titleHtml="Journal, magazine &amp; <span class='grad'>publications</span>"
+    current="Journal & Magazine"
+    lead="The Journal of Army Medical College Jashore (JAMCJ) publishes peer-reviewed clinical, educational and community health research, while the annual College Magazine captures the literary, cultural and clinical life of the campus."
+    image={images.auditorium}
+    imageAlt="AMCJ auditorium during an academic seminar"
+    imageKicker="JAMCJ · College Magazine · Jashore Cantonment"
+    imageCaption="From ward observations and classroom innovations to poetry, photography and campus chronicles."
+  >
+    <a class="btn btn-primary" slot="actions" href="#jamcj">
+      Explore JAMCJ <Icon name="file-text" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="#magazine">College Magazine <Icon name="book-open" size={16} /></a>
+
+    <span class="hero-chip" slot="meta"><Icon name="file-text" size={14} /> JAMCJ · peer-reviewed</span>
+    <span class="hero-chip" slot="meta"><Icon name="book-open" size={14} /> Annual College Magazine</span>
+    <span class="hero-chip" slot="meta"><Icon name="layers" size={14} /> {journals.length} journal focus tracks</span>
+    <span class="hero-chip" slot="meta"><Icon name="shield" size={14} /> IERB ethics oversight</span>
+  </PageHero>
+
+  <!-- OVERVIEW -->
+  <section class="section section-top-0" id="overview">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="mini-feature" data-reveal>
+          <span class="icon-tile sm"><Icon name="file-text" size={18} /></span>
+          <div><strong>JAMCJ journal</strong><span>Peer-reviewed clinical, education and community health research.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:60ms">
+          <span class="icon-tile sm brass"><Icon name="book-open" size={18} /></span>
+          <div><strong>College Magazine</strong><span>Annual literary, cultural, clinical and photographic chronicle.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:120ms">
+          <span class="icon-tile sm"><Icon name="shield" size={18} /></span>
+          <div><strong>Ethics first</strong><span>IERB clearance and informed consent for human-participant work.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:180ms">
+          <span class="icon-tile sm"><Icon name="users" size={18} /></span>
+          <div><strong>Student &amp; faculty voices</strong><span>Mentored first-time authors, artists and student editors welcome.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAMCJ -->
+  <section class="section section-alt" id="jamcj">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Journal of Army Medical College Jashore"
+        title="JAMCJ — research from the bedside, classroom &amp; community"
+        desc="A peer-reviewed academic publication covering clinical research, medical education, community health and antimicrobial stewardship."
+      />
+
+      <div class="split" style="align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">About the journal</span>
+          <h3 style="font-size:clamp(1.4rem,2.3vw,1.85rem);margin-top:8px">Evidence and experience that improve care</h3>
+          <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+            The Journal of Army Medical College Jashore (JAMCJ) is the college’s peer-reviewed academic
+            publication. Faculty, residents and students contribute original research, case series, reviews and
+            short communications rooted in the teaching hospital, classrooms and community field sites.
+          </p>
+          <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+            Recorded cadaveric demonstrations, 3D anatomy atlas modules and seminar media complement the
+            written journal through the college’s medical media archive.
+          </p>
+          <ul class="check-list" style="margin-top:14px">
+            <li><Icon name="check" size={15} /> Ethics clearance through the Institutional Ethical Review Board (IERB)</li>
+            <li><Icon name="check" size={15} /> Structured abstracts, original research, reviews and case series</li>
+            <li><Icon name="check" size={15} /> Faculty mentoring for first-time student authors</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary btn-sm" href="#guidelines">Author guidelines <Icon name="arrow-down" size={14} /></a>
+            <a class="btn btn-ghost btn-sm" href="/downloads/amcj-jamcj-author-guidelines.txt" download>
+              <Icon name="download" size={15} /> Download guidelines (.txt)
+            </a>
+          </div>
+        </div>
+
+        <div class="fee-stack" data-reveal style="--d:80ms">
+          {
+            journals.map((journal) => (
+              <article class="card card-glass" style="padding:18px">
+                <span class="tag tag-academic">{journal.tag}</span>
+                <h4 style="font-size:17px;margin-top:8px">{journal.title}</h4>
+                <p style="margin-top:6px;color:var(--text-2);font-size:13px;line-height:1.62">{journal.desc}</p>
+                <button class="text-link" type="button" data-open-journal={journal.id} style="border:0;background:none;padding:0;margin-top:9px">
+                  Read scope &amp; guidelines <Icon name="arrow-right" size={14} />
+                </button>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <h3 class="pub-subhead" data-reveal>Manuscript categories</h3>
+      <div class="pub-category-grid">
+        {
+          manuscriptTypes.map((item, i) => (
+            <article class="research-card" data-reveal style={`--d:${i * 60}ms`}>
+              <span class="icon-tile brass"><Icon name={item.icon} size={20} /></span>
+              <span class="mono pub-meta">{item.meta}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="panel-note" style="margin-top:12px">
+        Word limits and article categories are indicative; confirm current requirements with the editorial desk before submission.
+      </p>
+    </div>
+  </section>
+
+  <!-- AUTHOR GUIDELINES -->
+  <section class="section" id="guidelines">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Submission &amp; author guidelines"
+        title="From idea to publication in six steps"
+        desc="A clear, mentored pathway for students and faculty — with ethics review, constructive peer feedback and editorial support at every stage."
+      />
+
+      <div class="process-row" data-reveal>
+        {
+          submissionSteps.map((step) => (
+            <div class="process-step">
+              <span class="mono">{step.n}</span>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="pub-guideline-grid" style="margin-top:24px">
+        <div class="card card-glass" data-reveal>
+          <span class="eyebrow">Manuscript checklist</span>
+          <h3 style="font-size:20px;margin-top:6px">Before you submit</h3>
+          <ul class="check-list" style="margin-top:12px">
+            <li><Icon name="check" size={15} /> Title page with all authors, affiliations and corresponding author</li>
+            <li><Icon name="check" size={15} /> Structured abstract and 4–6 keywords</li>
+            <li><Icon name="check" size={15} /> IERB approval number and informed-consent statement where applicable</li>
+            <li><Icon name="check" size={15} /> Tables, figures and legends numbered and cited in the text</li>
+            <li><Icon name="check" size={15} /> References checked and formatted consistently</li>
+            <li><Icon name="check" size={15} /> Cover letter noting original work and any conflicts of interest</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:16px">
+            <a class="btn btn-primary btn-sm" href="/downloads/amcj-jamcj-author-guidelines.txt" download>
+              <Icon name="download" size={15} /> JAMCJ author guidelines (.txt)
+            </a>
+          </div>
+        </div>
+
+        <div class="card card-glass" data-reveal style="--d:80ms">
+          <span class="eyebrow">Support &amp; pathways</span>
+          <h3 style="font-size:20px;margin-top:6px">Mentoring &amp; ethics support</h3>
+          <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.72">
+            First-time authors are paired with faculty mentors for study design, data interpretation and
+            manuscript writing. Protocols involving human participants or their data must be submitted to the
+            Institutional Ethical Review Board before data collection begins.
+          </p>
+          <ul class="check-list" style="margin-top:12px">
+            <li><Icon name="check" size={15} /> Student–faculty co-authorship encouraged</li>
+            <li><Icon name="check" size={15} /> Statistical and writing feedback from mentors</li>
+            <li><Icon name="check" size={15} /> IERB review for research and case reports</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:16px">
+            <a class="btn btn-ghost btn-sm" href="/student-life/#research">Research &amp; IERB <Icon name="arrow-right" size={14} /></a>
+            {
+              journalGuideline && (
+                <button class="btn btn-ghost btn-sm" type="button" data-open-resource={journalGuideline.id}>
+                  <Icon name="file-text" size={15} /> Preview guideline summary
+                </button>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLEGE MAGAZINE -->
+  <section class="section section-alt" id="magazine">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Annual College Magazine"
+        title="The AMCJ College Magazine — every voice on campus"
+        desc="A student-led annual publication celebrating literary creativity, cultural life, clinical reflections and the people who make AMCJ."
+      />
+
+      <div class="pub-magazine-grid">
+        {
+          magazineSections.map((item, i) => (
+            <article class="campus-card" data-reveal style={`--d:${i * 60}ms`}>
+              <span class="icon-tile"><Icon name={item.icon} size={20} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="split" style="align-items:start;margin-top:26px">
+        <div data-reveal>
+          <span class="eyebrow">How to contribute</span>
+          <h3 class="pub-subhead" style="margin-top:8px">Submit writing, art or photography</h3>
+          <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+            The magazine welcomes contributions from current students, faculty, staff and alumni. Send your
+            piece to the editorial desk with your name, batch or department, and a short note about the work.
+            Student editors and faculty advisors review every submission and help prepare it for publication.
+          </p>
+          <ul class="check-list" style="margin-top:14px">
+            <li><Icon name="check" size={15} /> Written pieces in English or Bangla, typed and proofread</li>
+            <li><Icon name="check" size={15} /> Original photography, illustrations and cover art</li>
+            <li><Icon name="check" size={15} /> Short author bio and contact details with each submission</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary btn-sm" href="/downloads/amcj-college-magazine-contributor-guide.txt" download>
+              <Icon name="download" size={15} /> Contributor guide (.txt)
+            </a>
+            <a class="btn btn-ghost btn-sm" href={`mailto:${site.email}?subject=AMCJ%20College%20Magazine%20submission`}>
+              <Icon name="mail" size={15} /> Email editorial desk
+            </a>
+          </div>
+        </div>
+
+        <div class="card card-glass" data-reveal style="--d:80ms">
+          <span class="eyebrow">Annual cycle</span>
+          <h3 style="font-size:20px;margin-top:6px">From call for entries to launch</h3>
+          <div class="pub-cycle">
+            {
+              magazineCycle.map((step) => (
+                <div class="pub-cycle-step">
+                  <span class="mono">{step.n}</span>
+                  <div>
+                    <strong>{step.title}</strong>
+                    <p>{step.text}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <p class="panel-note" style="margin-top:12px">Deadlines are announced by the editorial desk each year. Check back or contact the college administration for the current cycle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" id="related">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Related things"
+        title="Research, media &amp; academic resources"
+        desc="Everything around JAMCJ and the College Magazine — ethics, e-library, question bank, medical media and campus archives."
+      />
+
+      <div class="pub-related-grid">
+        {
+          relatedLinks.map((item, i) => (
+            <a class="resource-card pub-related-card" href={item.href} data-reveal style={`--d:${i * 60}ms`}>
+              <span class="icon-tile"><Icon name={item.icon} size={20} /></span>
+              <div style="min-width:0;flex:1">
+                <h3 style="font-size:16px;line-height:1.35;letter-spacing:-0.015em">{item.title}</h3>
+                <p style="margin-top:5px;color:var(--text-2);font-size:12.5px;line-height:1.6">{item.desc}</p>
+                <span class="text-link" style="margin-top:8px">Open <Icon name="arrow-right" size={14} /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL DESK -->
+  <section class="section tight" id="editorial">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div>
+          <span class="eyebrow">Editorial desk</span>
+          <h2>Have a manuscript, campus story or artwork to share?</h2>
+          <p>
+            Contact the JAMCJ and College Magazine editorial desks through the college administration.
+            Submissions are reviewed by faculty editors and student editorial teams.
+          </p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href={`mailto:${site.email}?subject=JAMCJ%20%2F%20College%20Magazine%20inquiry`}>
+            Email the editorial desk <Icon name="mail" size={16} />
+          </a>
+          <a class="btn btn-outline-light" href="/about/#contact">Contact administration</a>
+        </div>
+      </div>
+      <p class="panel-note" style="margin-top:12px">
+        This is a demonstration portal. It does not accept uploads or store submissions; contact the college
+        administration for current editorial deadlines and official submission forms.
+      </p>
+    </div>
+  </section>
+
+  <script type="application/json" id="academics-data" set:html={publicationsJson} />
+</BaseLayout>
+
+<style>
+  .pub-subhead {
+    margin-top: 26px;
+    font-size: 22px;
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .pub-meta {
+    display: block;
+    margin-top: 10px;
+    color: var(--brass);
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .pub-category-grid,
+  .pub-magazine-grid,
+  .pub-related-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .pub-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pub-magazine-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pub-related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pub-category-grid :global(.research-card),
+  .pub-magazine-grid :global(.campus-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+  }
+
+  .pub-category-grid :global(.research-card h3),
+  .pub-magazine-grid :global(.campus-card h3) {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+
+  .pub-category-grid :global(.research-card p),
+  .pub-magazine-grid :global(.campus-card p) {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.62;
+  }
+
+  .pub-category-grid :global(.icon-tile),
+  .pub-magazine-grid :global(.icon-tile) {
+    margin-bottom: 4px;
+  }
+
+  .pub-guideline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pub-guideline-grid :global(.card) {
+    padding: 22px;
+  }
+
+  .pub-cycle {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .pub-cycle-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .pub-cycle-step > .mono {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--brass-soft);
+    color: var(--brass);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .pub-cycle-step strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .pub-cycle-step p {
+    margin-top: 3px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .pub-related-card {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .pub-related-card h3 {
+    color: var(--text);
+  }
+
+  @media (max-width: 959px) {
+    .pub-category-grid,
+    .pub-magazine-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .pub-category-grid,
+    .pub-magazine-grid,
+    .pub-related-grid,
+    .pub-guideline-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pub-category-grid :global(.research-card),
+    .pub-magazine-grid :global(.campus-card),
+    .pub-guideline-grid :global(.card) {
+      padding: 16px;
+    }
+  }
+</style>
