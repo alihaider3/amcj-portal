@@ -1,6 +1,6 @@
 # Army Medical College Jashore (AMCJ) — Portal
 
-**Current version:** `v23.1 — Glass Aurora Edition` (see [`CHANGELOG.md`](./CHANGELOG.md) for full details).
+**Current version:** `v23.2 — Glass Aurora Edition` (see [`CHANGELOG.md`](./CHANGELOG.md) for full details).
 
 A complete, fully responsive static portal for **Army Medical College Jashore** — *Towards Excellence* — built with **Astro + TypeScript + Tailwind CSS (v4 utility layer)**, local fonts and local optimised imagery. Its visual language follows the supplied glass demo: animated green fog aurora backdrop, frosted translucent glass cards with soft white borders and green shadows, cinematic photographic hero with fluid canvas motion, serif editorial headings, forest green + brass accents, deep dark panels/footer and a black + green-fog dark theme — applied consistently across every inner page through `src/styles/reference.css`.
 

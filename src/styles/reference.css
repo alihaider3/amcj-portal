@@ -290,6 +290,19 @@ section[id],
   scroll-margin-top: calc(var(--header-height, 136px) + 16px);
 }
 
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: tickerMove 46s linear infinite;
+  will-change: transform;
+}
+
+/* Pause means Paused: only the explicit pause button (or reduced motion) stops the ticker. */
+.ticker-track.marquee-paused {
+  animation-play-state: paused;
+}
+
 .container {
   width: 100%;
   max-width: 1280px;
@@ -790,9 +803,18 @@ body.no-scroll .site-header {
   font-family: var(--font-body);
 }
 
-/* Mobile: the menu drops down below the header (under the moving notice
-   ticker) instead of sliding in from the right, with links in columns. */
+/* Mobile: dropdown menu below the header (under the notice ticker).
+   The overlay itself intercepts nothing — only the visible backdrop and
+   panel take taps, so the header menu button stays tappable to close. */
 @media (max-width: 1119px) {
+  .drawer.is-open {
+    pointer-events: none;
+  }
+
+  .drawer.is-open .drawer-backdrop,
+  .drawer.is-open .drawer-panel {
+    pointer-events: auto;
+  }
   .drawer-backdrop {
     top: var(--drawer-top, 132px);
     background: rgba(3, 16, 12, 0.32);
@@ -953,8 +975,8 @@ body.no-scroll .site-header {
 .ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 28px 4px 0;
+  gap: 8px;
+  padding: 4px 30px 4px 4px;
   color: #003629;
   font-family: var(--font-body);
   font-size: 13px;
@@ -978,36 +1000,63 @@ body.no-scroll .site-header {
 }
 
 .ticker-dot {
-  color: var(--accent);
-  font-size: 14px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(200, 138, 46, 0.2);
+  color: var(--accent-2);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
   line-height: 1;
+  animation: none;
+}
+
+[data-theme='dark'] .ticker-dot {
+  background: rgba(255, 185, 89, 0.22);
+  color: var(--accent-2);
 }
 
 .ticker-toggle {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
   padding: 0;
   display: grid;
   place-items: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  background: var(--glass-bg-strong);
   color: var(--primary);
-  transition: background-color 0.15s ease;
-}
-
-[data-theme='dark'] .ticker-toggle {
-  color: var(--primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .ticker-toggle:hover {
-  background: rgba(0, 54, 41, 0.08);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
-[data-theme='dark'] .ticker-toggle:hover {
-  background: rgba(255, 255, 255, 0.08);
+.ticker-toggle:active {
+  transform: scale(0.94);
 }
+
+.ticker-toggle .icon-play,
+.ticker-toggle .icon-pause {
+  width: 16px;
+  height: 16px;
+}
+
+.ticker-toggle .icon-pause { display: none; }
+.ticker.is-paused .ticker-toggle .icon-pause { display: block; }
+.ticker.is-paused .ticker-toggle .icon-play { display: none; }
 
 /* --------------------------------------------------------------------------
    Buttons, chips, tags
@@ -3465,10 +3514,10 @@ body.no-scroll .site-header {
   .drawer-tools { display: grid; }
   .menu-toggle { width: 40px; height: 40px; }
 
-  .ticker { margin-top: 6px; padding: 6px 8px; gap: 8px; border-radius: 12px; font-size: 12px; }
+  .ticker { margin-top: 6px; padding: 6px; gap: 8px; border-radius: 12px; font-size: 12px; }
   .ticker-label { padding: 3px 10px; font-size: 11px; }
-  .ticker-item { font-size: 12px; padding-right: 22px; }
-  .ticker-toggle { width: 28px; height: 28px; }
+  .ticker-item { font-size: 12px; padding: 4px 22px 4px 2px; }
+  .ticker-toggle { width: 44px; min-width: 44px; height: 44px; }
 
   .home-hero { padding-top: 16px; }
   .hero-tile { min-height: 540px; padding: 20px; border-radius: 20px; }

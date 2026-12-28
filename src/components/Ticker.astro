@@ -12,7 +12,7 @@ import { notices } from '../data/site';
           <div class="ticker-group" aria-hidden={copy === 1 ? 'true' : undefined}>
             {notices.map((notice) => (
               <a class="ticker-item" href={`/notices/?notice=${notice.id}`}>
-                <span class="ticker-dot" aria-hidden="true">•</span> {notice.title}
+                <span class="ticker-dot" aria-hidden="true">N</span> {notice.title}
               </a>
             ))}
           </div>
@@ -20,8 +20,8 @@ import { notices } from '../data/site';
       }
     </div>
   </div>
-  <button class="ticker-toggle" type="button" data-ticker-toggle aria-label="Pause moving notices" aria-pressed="false">
-    <Icon name="pause" size={14} class="icon-pause" />
-    <Icon name="play" size={14} class="icon-play" />
+  <button class="ticker-toggle" type="button" data-ticker-toggle aria-label="Pause moving notices" aria-pressed="false" title="Pause moving notices">
+    <Icon name="pause" size={16} class="icon-pause" />
+    <Icon name="play" size={16} class="icon-play" />
   </button>
 </nav>

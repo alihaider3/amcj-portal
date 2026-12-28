@@ -653,16 +653,28 @@ function initHeaderScroll(add, signal) {
 function initTicker(add) {
   const ticker = document.getElementById('notice-ticker');
   const button = ticker?.querySelector('[data-ticker-toggle]');
-  if (!ticker || !button) return;
-  if (prefersReducedMotion()) ticker.classList.add('is-paused');
+  const track = ticker?.querySelector('#ticker-track');
+  if (!ticker || !button || !track) return;
+  let paused = prefersReducedMotion();
   const sync = () => {
-    const paused = ticker.classList.contains('is-paused');
+    ticker.classList.toggle('is-paused', paused);
+    track.classList.toggle('marquee-paused', paused);
     button.setAttribute('aria-pressed', String(paused));
     button.setAttribute('aria-label', paused ? 'Resume moving notices' : 'Pause moving notices');
+    button.setAttribute('title', paused ? 'Resume moving notices' : 'Pause moving notices');
   };
   sync();
+  // Hover/focus on the ticker pauses it temporarily without toggling the button state.
+  const hoverPause = (event) => {
+    if (paused) return;
+    track.classList.toggle('marquee-paused', event.type === 'mouseenter' || event.type === 'focusin');
+  };
+  add(ticker, 'mouseenter', hoverPause);
+  add(ticker, 'mouseleave', hoverPause);
+  add(ticker, 'focusin', hoverPause);
+  add(ticker, 'focusout', hoverPause);
   add(button, 'click', () => {
-    ticker.classList.toggle('is-paused');
+    paused = !paused;
     sync();
   });
 }

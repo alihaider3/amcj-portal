@@ -1,5 +1,22 @@
 # AMCJ Portal — Version History
 
+## v23.2 — Menu & ticker fixes
+**Date:** 28 December 2026
+
+Fixed three real-device bugs found with Chromium touch hit-testing.
+
+### Problems & fixes
+- **Menu wouldn't close on re-tap:** the open dropdown overlay (full-screen fixed container) covered the header, so taps on the ☰ button landed on the overlay instead of the button. The overlay container now ignores pointer events on mobile — only the visible backdrop and panel take taps — so the menu button works as a proper open/close toggle. Verified with physical touch coordinates.
+- **Ticker pause/start unreliable:** the old CSS paused on hover, so after tapping pause the ticker stayed frozen even when "resumed" (the state shown didn't match the motion). Now there's a single source of truth: the button toggles pause (track stops/starts exactly, icon + label sync), and hovering/focusing the ticker only pauses **temporarily** without changing the button state.
+- **Cluttered notice icons:** the raw `•` bullets and a competing pulsing dark dot made the moving ticker look noisy. Each notice now has a small static brass **N** badge, clean spacing, and the pause/play button is a proper 44px glass touch target.
+
+### Verified
+- Physical touch taps: menu opens, re-tap closes, rapid double-tap toggles correctly; ticker pauses and resumes with matching icon/aria state.
+- Layout audit across all 9 pages at 320–1280px: **0 issues**. Interactions (search, theme, tabs) still pass.
+- `npm run check`: **0 errors**. Build: **9 pages**.
+
+---
+
 ## v23.1 — Glass Aurora refinements (footer, filters & menu)
 **Date:** 28 December 2026
 
