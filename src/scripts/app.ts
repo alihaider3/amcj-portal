@@ -161,11 +161,30 @@ function toggleTheme() {
    -------------------------------------------------------------------------- */
 
 let pageController = null;
+let pageStarted = false;
+let navigationInFlight = false;
+
+function startPage() {
+  const bar = document.getElementById('page-progress');
+  if (bar) {
+    bar.classList.remove('is-loading');
+    bar.classList.add('is-done');
+    setTimeout(() => bar.classList.remove('is-done'), 420);
+  }
+  pageController?.abort();
+  pageController = new AbortController();
+  pageStarted = true;
+  initPage(pageController.signal);
+}
 
 export function initApp() {
+  if (typeof window !== 'undefined' && window.__amcjBooted) return;
+  window.__amcjBooted = true;
+
   const progress = () => document.getElementById('page-progress');
 
   document.addEventListener('astro:before-preparation', () => {
+    navigationInFlight = true;
     closeDrawerImmediate();
     const bar = progress();
     if (bar) {
@@ -184,16 +203,19 @@ export function initApp() {
   });
 
   document.addEventListener('astro:page-load', () => {
-    const bar = progress();
-    if (bar) {
-      bar.classList.remove('is-loading');
-      bar.classList.add('is-done');
-      setTimeout(() => bar.classList.remove('is-done'), 420);
+    // Astro also emits page-load on the initial window `load` event. We boot
+    // the page as soon as the module runs so controls work before images
+    // finish loading, and only re-boot here after a client-side navigation.
+    if (!navigationInFlight && pageStarted) {
+      const bar = progress();
+      if (bar) bar.classList.remove('is-loading');
+      return;
     }
-    pageController?.abort();
-    pageController = new AbortController();
-    initPage(pageController.signal);
+    navigationInFlight = false;
+    startPage();
   });
+
+  startPage();
 }
 
 /* --------------------------------------------------------------------------
@@ -222,6 +244,7 @@ function focusableIn(container) {
 
 function openModalEl(modal, focusSelector = null) {
   if (!modal) return;
+  document.getElementById('header-sticky')?.classList.remove('is-hidden');
   modalLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   modal.hidden = false;
   modal.setAttribute('aria-hidden', 'false');
@@ -301,6 +324,7 @@ function closeDrawerImmediate() {
 function openDrawer() {
   const drawer = document.getElementById('mobile-drawer');
   if (!drawer) return;
+  document.getElementById('header-sticky')?.classList.remove('is-hidden');
   drawerLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   drawer.classList.add('is-open');
   drawer.setAttribute('aria-hidden', 'false');
@@ -418,7 +442,7 @@ function initPage(signal) {
   loadSearchIndex();
   syncThemeUI();
   initNavigation(add, signal);
-  initHeaderScroll(add);
+  initHeaderScroll(add, signal);
   initTicker(add);
   initReveal(signal);
   initCounters(signal);
@@ -556,10 +580,11 @@ function initNavigation(add, signal) {
   });
 }
 
-function initHeaderScroll(add) {
+function initHeaderScroll(add, signal) {
   const header = document.getElementById('header-sticky');
   const backToTop = document.getElementById('back-to-top');
   const scrollBar = document.getElementById('scroll-progress');
+  const reduced = prefersReducedMotion();
 
   const syncHeaderHeight = () => {
     if (!header) return;
@@ -573,21 +598,42 @@ function initHeaderScroll(add) {
   if (header && typeof ResizeObserver !== 'undefined') {
     const observer = new ResizeObserver(syncHeaderHeight);
     observer.observe(header);
-    add.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   }
 
-  const onScroll = () => {
-    const y = window.scrollY || window.pageYOffset;
+  let lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const delta = y - lastY;
     header?.classList.toggle('is-scrolled', y > 12);
+    header?.classList.toggle('is-condensed', y > 110);
+    if (header) {
+      const locked = document.body.classList.contains('no-scroll') || header.matches(':focus-within');
+      if (reduced || locked || y < 220) {
+        header.classList.remove('is-hidden');
+      } else if (Math.abs(delta) > 5) {
+        header.classList.toggle('is-hidden', delta > 0);
+      }
+    }
     backToTop?.classList.toggle('is-visible', y > 560);
     if (scrollBar) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       scrollBar.style.transform = `scaleX(${ratio})`;
     }
+    lastY = y;
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
   };
   add(window, 'scroll', onScroll, { passive: true });
-  onScroll();
+  add(window, 'resize', onScroll, { passive: true });
+  update();
 }
 
 function initTicker(add) {
@@ -612,6 +658,54 @@ function initTicker(add) {
    -------------------------------------------------------------------------- */
 
 function initReveal(signal) {
+  const AUTO_REVEAL_SELECTOR = [
+    '.section-head',
+    '.cta-band',
+    '.glass-card',
+    '.notice-card',
+    '.course-card',
+    '.dept-card',
+    '.news-card',
+    '.gallery-item',
+    '.video-card',
+    '.leader-card',
+    '.home-leader-card',
+    '.home-event-card',
+    '.resource-card',
+    '.career-block',
+    '.career-item',
+    '.guide-card',
+    '.dir-card',
+    '.dir-quick-card',
+    '.ward-card',
+    '.campus-card',
+    '.research-card',
+    '.infra-card',
+    '.mv-card',
+    '.fee-card',
+    '.intl-card',
+    '.calendar-card',
+    '.timeline-item',
+    '.handbook-shell',
+    '.error-panel',
+  ].join(', ');
+
+  // Reveal ordinary content cards on scroll too, skipping anything already
+  // animated by hand or nested inside another reveal wrapper.
+  const counters = new Map();
+  document.querySelectorAll(AUTO_REVEAL_SELECTOR).forEach((el) => {
+    if (el.hasAttribute('data-reveal')) return;
+    if (el.closest('.site-header, .drawer, .modal')) return;
+    if (el.parentElement?.closest(AUTO_REVEAL_SELECTOR) || el.parentElement?.closest('[data-reveal]')) return;
+    el.setAttribute('data-reveal', '');
+    const parent = el.parentElement || document.body;
+    const index = counters.get(parent) || 0;
+    counters.set(parent, index + 1);
+    if (!el.style.getPropertyValue('--d')) {
+      el.style.setProperty('--d', `${Math.min(index, 5) * 55}ms`);
+    }
+  });
+
   const items = Array.from(document.querySelectorAll('[data-reveal]'));
   if (!items.length) return;
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
@@ -627,7 +721,7 @@ function initReveal(signal) {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -32px 0px' }
   );
   items.forEach((item) => observer.observe(item));
   signal.addEventListener('abort', () => observer.disconnect());
@@ -674,7 +768,7 @@ function initCounters(signal) {
    Tabs
    -------------------------------------------------------------------------- */
 
-function setupTabGroup(root, add) {
+function setupTabGroup(root, add, signal) {
   const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
   const panels = Array.from(root.querySelectorAll('[data-tab-panel]'));
   if (!tabs.length || !panels.length) return null;
@@ -706,7 +800,7 @@ function setupTabGroup(root, add) {
       tab.setAttribute('aria-controls', panel.id);
       panel.setAttribute('aria-labelledby', tab.id);
     }
-    tab.addEventListener('click', () => activate(tab.dataset.tab), { signal: add.signal });
+    tab.addEventListener('click', () => activate(tab.dataset.tab), { signal });
     tab.addEventListener('keydown', (event) => {
       const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
       if (!keys.includes(event.key)) return;
@@ -717,7 +811,7 @@ function setupTabGroup(root, add) {
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = tabs.length - 1;
       activate(tabs[next].dataset.tab, { focus: true });
-    }, { signal: add.signal });
+    }, { signal });
   });
 
   const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
@@ -726,7 +820,7 @@ function setupTabGroup(root, add) {
 }
 
 function initTabs(add, signal) {
-  const groups = Array.from(document.querySelectorAll('[data-tabs]')).map((root) => setupTabGroup(root, add)).filter(Boolean);
+  const groups = Array.from(document.querySelectorAll('[data-tabs]')).map((root) => setupTabGroup(root, add, signal)).filter(Boolean);
 
   const activateForHash = (hash, { scroll = false } = {}) => {
     const id = decodeURIComponent((hash || '').replace(/^#/, ''));

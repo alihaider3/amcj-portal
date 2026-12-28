@@ -1046,11 +1046,13 @@ button.chip {
   z-index: 150;
   visibility: hidden;
   pointer-events: none;
+  transition: visibility 0s linear 0.42s;
 }
 
 .drawer.is-open {
   visibility: visible;
   pointer-events: auto;
+  transition: visibility 0s linear 0s;
 }
 
 .drawer-backdrop {
@@ -1060,7 +1062,7 @@ button.chip {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.32s ease;
 }
 
 .drawer.is-open .drawer-backdrop {
@@ -1079,13 +1081,35 @@ button.chip {
   border-left: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
   transform: translateX(102%);
-  transition: transform 0.36s var(--ease-out);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
+  will-change: transform;
 }
 
 .drawer.is-open .drawer-panel {
   transform: translateX(0);
 }
+
+@keyframes drawerItemIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.drawer.is-open .drawer-link,
+.drawer.is-open .drawer-foot {
+  animation: drawerItemIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer.is-open .drawer-link:nth-child(1) { animation-delay: 70ms; }
+.drawer.is-open .drawer-link:nth-child(2) { animation-delay: 105ms; }
+.drawer.is-open .drawer-link:nth-child(3) { animation-delay: 140ms; }
+.drawer.is-open .drawer-link:nth-child(4) { animation-delay: 175ms; }
+.drawer.is-open .drawer-link:nth-child(5) { animation-delay: 210ms; }
+.drawer.is-open .drawer-link:nth-child(6) { animation-delay: 245ms; }
+.drawer.is-open .drawer-link:nth-child(7) { animation-delay: 280ms; }
+.drawer.is-open .drawer-link:nth-child(8) { animation-delay: 315ms; }
+.drawer.is-open .drawer-link:nth-child(n + 9) { animation-delay: 350ms; }
+.drawer.is-open .drawer-foot { animation-delay: 380ms; }
 
 .drawer-head {
   display: flex;
@@ -1369,8 +1393,8 @@ button.chip {
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--d, 0ms);
 }
 
