@@ -1,0 +1,379 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { courses, journals, libraryResources, papers, phases } from '../data/site';
+
+const courseById = new Map(courses.map((course) => [course.id, course]));
+
+const resourceFilters = ['All', 'Video', 'Atlas', 'Manual', 'Guide', 'Journal', 'Archive'];
+
+const academicsJson = JSON.stringify({ courses, phases, papers, libraryResources, journals }).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="MBBS Syllabus, E-Library & Medical Media"
+  description="Explore the AMCJ MBBS curriculum roadmap across four phases and eleven courses, the curated BUP-style question bank, e-library atlases and manuals, and the JAMCJ journal focus areas."
+>
+  <PageHero
+    eyebrow="BMDC 2026–2031 curriculum · BUP archive"
+    titleHtml="MBBS syllabus, e-library &amp; <span class='grad'>medical media</span> hub"
+    current="Academics"
+    lead="A complete five-year MBBS academic roadmap, operational dissection and ward manuals, a curated BUP-style question bank, and the Journal of Army Medical College Jashore (JAMCJ) — all in one place."
+    image={images['anatomy-lab']}
+    imageAlt="Students at digital anatomy tables in the AMCJ academic lab"
+    imageKicker="5-year programme · 4 phases"
+    imageCaption="Phase-wise teaching combines lectures, small-group tutorials, practical labs and bedside clerkships."
+  >
+    <a class="btn btn-primary" slot="actions" href="#curriculum">
+      Explore curriculum <Icon name="arrow-down" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="#question-bank">
+      BUP question bank <Icon name="book-open" size={16} />
+    </a>
+
+    <span class="hero-chip" slot="meta"><Icon name="layers" size={14} /> 4 phases</span>
+    <span class="hero-chip" slot="meta"><Icon name="book-open" size={14} /> 11 courses</span>
+    <span class="hero-chip" slot="meta"><Icon name="clock" size={14} /> 2,335 taught hours</span>
+    <span class="hero-chip" slot="meta"><Icon name="hospital" size={14} /> Clinical rotations</span>
+  </PageHero>
+
+  <!-- CURRICULUM -->
+  <section class="section section-top-0" id="curriculum">
+    <div class="container">
+      <SectionHeading
+        eyebrow="MBBS curriculum roadmap"
+        title="Four phases, eleven courses, one clinical purpose"
+        desc="Each phase builds on the last — from cadaveric dissection and physiology practicals to supervised ward clerkships in the 500-bedded teaching hospital."
+      >
+        <a class="btn btn-ghost btn-sm" slot="action" href="/downloads/amcj-mbbs-programme-overview.txt" download>
+          <Icon name="download" size={15} /> Programme overview (.txt)
+        </a>
+      </SectionHeading>
+
+      <div data-phase-switch="academics" data-reveal>
+        <div class="phase-pill-grid" role="tablist" aria-label="Choose an MBBS phase">
+          {
+            phases.map((phase, i) => (
+              <button
+                class="phase-pill"
+                type="button"
+                role="tab"
+                id={`acad-tab-${phase.id}`}
+                aria-controls={`acad-panel-${phase.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                data-phase-tab={phase.id}
+              >
+                <span class="p-num">BMDC · Phase {['I', 'II', 'III', 'IV'][i]} · {phase.exam}</span>
+                <span class="p-name">{phase.short}</span>
+                <span class="p-sub">{phase.subtitle} · {phase.duration}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="phase-panels">
+          {
+            phases.map((phase, i) => (
+              <div
+                class:list={['phase-panel', { 'is-active': i === 0 }]}
+                id={`acad-panel-${phase.id}`}
+                role="tabpanel"
+                aria-labelledby={`acad-tab-${phase.id}`}
+                data-phase-panel={phase.id}
+                hidden={i !== 0}
+              >
+                <div class="phase-detail">
+                  <div class="phase-detail-media">
+                    <Image
+                      src={images[phase.image as keyof typeof images]}
+                      alt={`${phase.short}: ${phase.subtitle}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="phase-detail-copy">
+                    <span class="eyebrow">{phase.exam} · {phase.duration}</span>
+                    <h3>{phase.short} — {phase.subtitle.charAt(0).toUpperCase() + phase.subtitle.slice(1)}</h3>
+                    <p>{phase.desc}</p>
+                    <div class="phase-stat-row">
+                      <span class="tag tag-academic">{phase.courseIds.length} courses</span>
+                      <span class="tag">{phase.duration}</span>
+                      <span class="tag tag-admission">{phase.exam}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="course-grid">
+                  {
+                    phase.courseIds.map((id) => {
+                      const course = courseById.get(id);
+                      if (!course) return null;
+                      return (
+                        <article class="course-card">
+                          <div class="course-card-head">
+                            <span class="icon-tile"><Icon name={course.icon} size={21} /></span>
+                            <span class="course-hours">{course.hours}<br />{course.exam}</span>
+                          </div>
+                          <h4>{course.name}</h4>
+                          <p>{course.desc}</p>
+                          <button class="text-link" type="button" data-open-course={course.id} style="border:0;background:none;padding:0;text-align:left">
+                            View course outline <Icon name="arrow-right" size={15} />
+                          </button>
+                        </article>
+                      );
+                    })
+                  }
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="panel-note" style="margin-top:16px">
+        Phase I–III include 2,335 structured taught hours; Phase IV is delivered primarily through clinical
+        rotations, ward rounds, operating theatre sessions and emergency duties. Course outlines are indicative
+        study guides — always follow the current BUP and BMDC curriculum.
+      </p>
+    </div>
+  </section>
+
+  <!-- DIGITAL COMMONS -->
+  <section class="section section-alt" id="digital-commons">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Digital lab &amp; archive"
+        title="Question bank, e-library &amp; JAMCJ"
+        desc="Revise with curated prompts, preview atlases, manuals and guides, and read the focus areas and author guidance for the college journal."
+      />
+
+      <div class="handbook-shell" data-tabs="commons" data-tab-hash data-reveal>
+        <div class="tab-bar" role="tablist" aria-label="Academic resources">
+          <button class="tab-btn" type="button" role="tab" id="question-bank" data-tab="question-bank" data-hash-target="question-bank" aria-selected="true">
+            <Icon name="book-open" size={15} /> BUP question bank
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="e-library" data-tab="e-library" data-hash-target="e-library" aria-selected="false">
+            <Icon name="layers" size={15} /> E-library
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="jamcj" data-tab="jamcj" data-hash-target="jamcj" aria-selected="false">
+            <Icon name="file-text" size={15} /> JAMCJ &amp; media
+          </button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- QUESTION BANK -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="question-bank">
+            <div class="notice-toolbar" style="margin-bottom:12px">
+              <div class="chip-row" data-filter-group="papers" role="group" aria-label="Filter practice sets by professional examination">
+                <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="1st-prof" aria-pressed="false">1st Prof</button>
+                <button class="chip" type="button" data-filter="2nd-prof" aria-pressed="false">2nd Prof</button>
+                <button class="chip" type="button" data-filter="final-prof" aria-pressed="false">Final Prof</button>
+              </div>
+              <div class="search-field" style="flex:1 1 200px">
+                <Icon name="search" size={17} />
+                <input class="input" type="search" placeholder="Search subject, topic or session…" aria-label="Search question bank" data-filter-search="papers" />
+              </div>
+            </div>
+            <p class="notice-result-count">Showing <span data-filter-count="papers">{papers.length}</span> of <span data-filter-total="papers">{papers.length}</span> curated practice sets · 2019–2026 archive</p>
+
+            <div class="resource-grid">
+              {
+                papers.map((paper) => (
+                  <article
+                    class="resource-card"
+                    data-filter-item
+                    data-group="papers"
+                    data-cats={paper.prof}
+                    data-search={`${paper.title} ${paper.profLabel} ${paper.session} ${paper.format} ${paper.topics.join(' ')}`}
+                  >
+                    <span class="icon-tile brass"><Icon name="file-text" size={20} /></span>
+                    <div style="min-width:0;flex:1">
+                      <div class="notice-meta" style="margin-bottom:5px">
+                        <span class="tag tag-academic">{paper.profLabel}</span>
+                        <span class="tag">{paper.format}</span>
+                        <span class="notice-code">{paper.session}</span>
+                      </div>
+                      <h3 style="font-size:16px;line-height:1.35;letter-spacing:-0.015em">{paper.title}</h3>
+                      <p style="margin-top:5px;color:var(--muted);font-size:12px;line-height:1.5">{paper.topics.join(' · ')}</p>
+                      <button class="text-link" type="button" data-open-paper={paper.id} style="border:0;background:none;padding:0;margin-top:8px">
+                        Preview practice set <Icon name="arrow-right" size={14} />
+                      </button>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+            <div class="empty-state" data-filter-empty="papers" hidden>
+              <span class="icon-tile brass"><Icon name="search" size={20} /></span>
+              <h3>No practice sets match those filters</h3>
+              <p>Try another professional year or clear the search term.</p>
+            </div>
+            <p class="panel-note">
+              These are curated revision prompts modelled on BUP examination formats — not official question papers.
+              Use them for self-testing alongside faculty guidance and prescribed textbooks.
+            </p>
+          </div>
+
+          <!-- E-LIBRARY -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="e-library" hidden>
+            <div class="notice-toolbar" style="margin-bottom:12px">
+              <div class="chip-row" data-filter-group="resources" role="group" aria-label="Filter e-library resources by format">
+                {resourceFilters.map((type, i) => (
+                  <button class="chip" type="button" data-filter={i === 0 ? 'all' : type.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{type}</button>
+                ))}
+              </div>
+              <div class="search-field" style="flex:1 1 200px">
+                <Icon name="search" size={17} />
+                <input class="input" type="search" placeholder="Search atlases, manuals, guides…" aria-label="Search e-library" data-filter-search="resources" />
+              </div>
+            </div>
+            <p class="notice-result-count">Showing <span data-filter-count="resources">{libraryResources.length}</span> of <span data-filter-total="resources">{libraryResources.length}</span> e-library resources</p>
+
+            <div class="resource-grid">
+              {
+                libraryResources.map((resource) => (
+                  <article
+                    class="resource-card"
+                    data-filter-item
+                    data-group="resources"
+                    data-cats={resource.type.toLowerCase()}
+                    data-search={`${resource.title} ${resource.type} ${resource.audience} ${resource.desc} ${resource.inside.join(' ')}`}
+                  >
+                    <span class="icon-tile"><Icon name={resource.type === 'Video' ? 'video' : resource.type === 'Atlas' ? 'microscope' : resource.type === 'Manual' ? 'stethoscope' : resource.type === 'Journal' ? 'file-text' : resource.type === 'Archive' ? 'book-open' : 'globe'} size={20} /></span>
+                    <div style="min-width:0;flex:1">
+                      <div class="notice-meta" style="margin-bottom:5px">
+                        <span class="tag tag-admission">{resource.type}</span>
+                        <span class="notice-code">{resource.audience}</span>
+                      </div>
+                      <h3 style="font-size:16px;line-height:1.35;letter-spacing:-0.015em">{resource.title}</h3>
+                      <p style="margin-top:5px;color:var(--text-2);font-size:12.5px;line-height:1.6">{resource.desc}</p>
+                      <button class="text-link" type="button" data-open-resource={resource.id} style="border:0;background:none;padding:0;margin-top:8px">
+                        Preview resource <Icon name="arrow-right" size={14} />
+                      </button>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+            <div class="empty-state" data-filter-empty="resources" hidden>
+              <span class="icon-tile"><Icon name="search" size={20} /></span>
+              <h3>No resources match those filters</h3>
+              <p>Try a different format or clear the search term.</p>
+            </div>
+            <p class="panel-note">
+              E-library resources are accessed through the campus digital commons and departmental coordinators.
+              This page provides a preview and downloadable summary for each collection.
+            </p>
+          </div>
+
+          <!-- JAMCJ -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="jamcj" hidden>
+            <div class="split" style="align-items:start">
+              <div>
+                <span class="eyebrow">Journal of Army Medical College Jashore</span>
+                <h3 style="font-size:clamp(1.4rem,2.3vw,1.85rem);margin-top:8px">Research from the bedside, classroom and community</h3>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  The Journal of Army Medical College Jashore (JAMCJ) is the college’s peer-reviewed academic
+                  publication, covering clinical research, medical education, community health and antimicrobial
+                  stewardship. Faculty and students contribute original research, case series and review articles.
+                </p>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  Recorded cadaveric demonstrations, 3D anatomy atlas modules and seminar media complement the
+                  written journal through the college’s medical media archive.
+                </p>
+                <ul class="check-list" style="margin-top:14px">
+                  <li><Icon name="check" size={15} /> Ethics clearance through the Institutional Ethical Review Board (IERB)</li>
+                  <li><Icon name="check" size={15} /> Structured abstracts, original research, reviews and case series</li>
+                  <li><Icon name="check" size={15} /> Faculty mentoring for first-time student authors</li>
+                </ul>
+                <div class="hero-actions" style="margin-top:18px">
+                  <a class="btn btn-ghost btn-sm" href="/student-life/#research">Research &amp; IERB <Icon name="arrow-right" size={14} /></a>
+                  <a class="btn btn-ghost btn-sm" href="/media/#video-gallery">Medical media <Icon name="video" size={15} /></a>
+                </div>
+              </div>
+
+              <div class="fee-stack">
+                {
+                  journals.map((journal) => (
+                    <article class="card card-glass" style="padding:18px">
+                      <span class="tag tag-academic">{journal.tag}</span>
+                      <h4 style="font-size:17px;margin-top:8px">{journal.title}</h4>
+                      <p style="margin-top:6px;color:var(--text-2);font-size:13px;line-height:1.62">{journal.desc}</p>
+                      <button class="text-link" type="button" data-open-journal={journal.id} style="border:0;background:none;padding:0;margin-top:9px">
+                        Read scope &amp; guidelines <Icon name="arrow-right" size={14} />
+                      </button>
+                    </article>
+                  ))
+                }
+              </div>
+            </div>
+            <p class="panel-note">
+              JAMCJ focus previews are intended for orientation. Contact the editorial desk through the college
+              administration for current calls for papers and the full submission checklist.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="academic-faq">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Academic FAQ"
+        title="Planning your MBBS study"
+        desc="Quick answers to the questions students ask most often about the curriculum, assessments and resources."
+      />
+      <div style="max-width:860px" data-reveal>
+        <details class="accordion" open>
+          <summary>How is the five-year MBBS programme structured? <span class="acc-icon"><Icon name="plus" size={16} /></span></summary>
+          <div class="accordion-body prose">
+            <p>The programme is organised into four phases: Phase I (1.5 years) covers anatomy, physiology and biochemistry; Phase II (1 year) covers pharmacology and forensic medicine; Phase III (1 year) covers pathology, microbiology and community medicine; Phase IV (1.5 years) covers medicine, surgery, gynaecology and obstetrics through clinical rotations. A one-year internship follows graduation.</p>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Are the question bank prompts official BUP question papers? <span class="acc-icon"><Icon name="plus" size={16} /></span></summary>
+          <div class="accordion-body prose">
+            <p>No. The question bank is a curated set of revision prompts modelled on BUP examination formats such as SAQ, OSPE, OSCE and long-case stations. Use them for practice and self-assessment, and always confirm assessment patterns with your phase coordinator.</p>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Where can I find attendance rules and the exam calendar? <span class="acc-icon"><Icon name="plus" size={16} /></span></summary>
+          <div class="accordion-body prose">
+            <p>The <a href="/student-life/#academics-handbook">Student Life handbook</a> summarises academic approvals, conduct rules, the BUP 2026–2031 exam roadmap and Medical Education Unit activities. It also includes an attendance calculator and a downloadable calendar file.</p>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>How do I access e-library atlases, manuals and recordings? <span class="acc-icon"><Icon name="plus" size={16} /></span></summary>
+          <div class="accordion-body prose">
+            <p>E-library collections are available through the campus digital commons and departmental coordinators. Preview each collection in the <a href="#e-library">E-library tab</a> and download its summary for reference.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div>
+          <span class="eyebrow">Next step</span>
+          <h2>Have questions about admissions or the curriculum?</h2>
+          <p>Check the latest notices, download the prospectus summary, or start a preliminary eligibility inquiry with the Foreign Student Desk.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/notices/#apply">Apply online <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-outline-light" href="/notices/">View notices</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="academics-data" set:html={academicsJson} />
+</BaseLayout>

@@ -1,0 +1,626 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { admissionChecklist, firstYearBooks, site, studentEssentials } from '../data/site';
+---
+
+<BaseLayout
+  title="Student Handbook, Research & Campus Life"
+  description="AMCJ student handbook — academic approvals, attendance rules and exam roadmap, admission documents and first-year books, international student desk, research and IERB, plus library, labs and hostel life."
+>
+  <PageHero
+    eyebrow="Academics · Research · International · Campus Life"
+    titleHtml="Student handbook, research &amp; <span class='grad'>campus life</span>"
+    current="Student Life"
+    lead="From academic approvals and attendance rules to admission documents, the Foreign Student Desk, research ethics and residential campus life — everything you need to plan your years at AMCJ."
+    image={images.auditorium}
+    imageAlt="Students attending a lecture in the AMCJ auditorium"
+    imageKicker="Residential campus · Jashore Cantonment"
+    imageCaption="Separate hostels, a central library, modern labs and a close-knit campus community."
+  >
+    <a class="btn btn-primary" slot="actions" href="#admission-guide">
+      Admission guide <Icon name="arrow-down" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="/notices/#apply">Apply online <Icon name="arrow-right" size={16} /></a>
+
+    <span class="hero-chip" slot="meta"><Icon name="check-circle" size={14} /> 85% attendance policy</span>
+    <span class="hero-chip" slot="meta"><Icon name="calendar" size={14} /> BUP 2026–2031 roadmap</span>
+    <span class="hero-chip" slot="meta"><Icon name="globe" size={14} /> International desk</span>
+    <span class="hero-chip" slot="meta"><Icon name="microscope" size={14} /> Research &amp; IERB</span>
+  </PageHero>
+
+  <!-- ACADEMIC HANDBOOK -->
+  <section class="section section-top-0" id="academics-handbook">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Academic approvals &amp; student handbook"
+        title="BUP · BMDC · MEU"
+        desc="Approvals, conduct rules, the revised examination roadmap and the Medical Education Unit — see how the programme is governed and what is expected of you."
+      >
+        <a class="btn btn-ghost btn-sm" slot="action" href="/downloads/amcj-academic-calendar-2026-2031.ics" download>
+          <Icon name="calendar" size={15} /> Add key dates to calendar (.ics)
+        </a>
+      </SectionHeading>
+
+      <div class="intro-grid">
+        <div class="mini-feature" data-reveal>
+          <span class="icon-tile sm"><Icon name="shield" size={18} /></span>
+          <div><strong>Academic approvals</strong><span>Ministry, BUP, BMDC and WDOMS / ECFMG listing.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:60ms">
+          <span class="icon-tile sm brass"><Icon name="list-checks" size={18} /></span>
+          <div><strong>Rules &amp; regulations</strong><span>85% attendance, white coat dress code and cantonment discipline.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:120ms">
+          <span class="icon-tile sm"><Icon name="calendar" size={18} /></span>
+          <div><strong>Calendar &amp; exam roadmap</strong><span>Revised BUP 2026–2031 professional examination roadmap.</span></div>
+        </div>
+        <div class="mini-feature" data-reveal style="--d:180ms">
+          <span class="icon-tile sm brass"><Icon name="heart" size={18} /></span>
+          <div><strong>Medical Ethics &amp; MEU</strong><span>Faculty development, OSCE training and clinical bioethics.</span></div>
+        </div>
+      </div>
+
+      <div class="handbook-shell" data-tabs="handbook" data-reveal>
+        <div class="tab-bar" role="tablist" aria-label="Student handbook topics">
+          <button class="tab-btn" type="button" role="tab" data-tab="approvals" aria-selected="true"><Icon name="shield" size={15} /> Academic approvals</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="rules" aria-selected="false"><Icon name="list-checks" size={15} /> Rules &amp; regulations</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="calendar" aria-selected="false"><Icon name="calendar" size={15} /> Calendar &amp; exam roadmap</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="ethics" aria-selected="false"><Icon name="heart" size={15} /> Medical Ethics &amp; MEU</button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- Approvals -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="approvals">
+            <div class="split" style="align-items:start">
+              <div>
+                <span class="eyebrow">Approvals &amp; recognition</span>
+                <h3 style="font-size:22px;margin-top:6px">A recognised MBBS qualification</h3>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  Army Medical College Jashore is approved by the Ministry of Health and Family Welfare, affiliated
+                  with Bangladesh University of Professionals (BUP) and recognised by the Bangladesh Medical and
+                  Dental Council (BMDC). The MBBS curriculum follows BMDC guidelines.
+                </p>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  For international students, AMCJ is listed in WDOMS / ECFMG and recognised for pathways including
+                  USMLE / ECFMG, PLAB and Canadian MCC. Final licensure always depends on the rules of the relevant
+                  authority in the destination country.
+                </p>
+                <div class="hero-actions" style="margin-top:16px">
+                  <a class="btn btn-ghost btn-sm" href="/about/#at-a-glance">Institution at a glance <Icon name="arrow-right" size={14} /></a>
+                  <a class="btn btn-ghost btn-sm" href="/academics/#curriculum">MBBS curriculum</a>
+                </div>
+              </div>
+              <div class="card card-glass">
+                <span class="eyebrow">Recognition checklist</span>
+                <ul class="check-list" style="margin-top:12px">
+                  <li><Icon name="check-circle" size={16} /> Ministry of Health and Family Welfare approval</li>
+                  <li><Icon name="check-circle" size={16} /> Affiliated with Bangladesh University of Professionals (BUP)</li>
+                  <li><Icon name="check-circle" size={16} /> Recognised by Bangladesh Medical and Dental Council (BMDC)</li>
+                  <li><Icon name="check-circle" size={16} /> Listed in WDOMS / ECFMG</li>
+                  <li><Icon name="check-circle" size={16} /> BMDC 2026–2031 competency-based curriculum</li>
+                  <li><Icon name="check-circle" size={16} /> Residential, co-education campus in Jashore Cantonment</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rules -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="rules" hidden>
+            <div class="split" style="align-items:start">
+              <div>
+                <span class="eyebrow">Conduct &amp; attendance</span>
+                <h3 style="font-size:22px;margin-top:6px">Rules &amp; regulations</h3>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  Professional formation at AMCJ rests on punctuality, discipline and respect for patients, faculty
+                  and peers. Students are expected to know and follow college and BUP examination regulations.
+                </p>
+                <ul class="check-list" style="margin-top:14px">
+                  <li><Icon name="check-circle" size={16} /> 85% mandatory attendance in lectures, practicals and clinical rotations</li>
+                  <li><Icon name="check-circle" size={16} /> White coat dress code in laboratories, dissection hall and hospital areas</li>
+                  <li><Icon name="check-circle" size={16} /> Cantonment discipline standards and respect for campus security protocols</li>
+                  <li><Icon name="check-circle" size={16} /> Continuous assessment, phase examinations and BUP professional examinations</li>
+                  <li><Icon name="check-circle" size={16} /> Professional conduct in line with the BMDC Code of Medical Ethics</li>
+                </ul>
+                <p class="panel-note">Always refer to the official student handbook and examination regulations issued by the Academic Section for the complete, binding rules.</p>
+              </div>
+
+              <div class="calc-card" data-attendance-calc>
+                <div class="field">
+                  <label for="calc-attended">Classes attended</label>
+                  <input class="input" id="calc-attended" type="number" inputmode="numeric" min="0" step="1" value="68" data-attended />
+                </div>
+                <div class="field">
+                  <label for="calc-total">Classes held</label>
+                  <input class="input" id="calc-total" type="number" inputmode="numeric" min="1" step="1" value="80" data-total />
+                </div>
+                <div class="calc-result">
+                  <div>
+                    <span class="mono" style="display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Attendance</span>
+                    <span class="calc-percent" data-attendance-percent>85.0%</span>
+                  </div>
+                  <p class="calc-note" data-attendance-note>At or above the 85% attendance threshold. Keep attending to stay clear.</p>
+                </div>
+                <div class="meter" data-attendance-meter role="progressbar" aria-label="Attendance percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span style="width:85%"></span></div>
+                <p class="panel-note" style="grid-column:1/-1;margin-top:0">
+                  Planning tool only: the calculation assumes every future class is attended. Official attendance is
+                  recorded by the Academic Section and departmental coordinators.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="calendar" hidden>
+            <span class="eyebrow">BUP professional examinations</span>
+            <h3 style="font-size:22px;margin-top:6px">Calendar &amp; exam roadmap</h3>
+            <p style="margin-top:10px;max-width:74ch;color:var(--text-2);font-size:14px;line-height:1.75">
+              The revised BUP roadmap structures professional examinations across four phases through 2031. Exact
+              examination dates, form-fill windows and result publication dates are notified each session by the
+              Academic Section.
+            </p>
+
+            <div class="phase-calendar" style="margin-top:16px">
+              <article class="calendar-card">
+                <span class="mono">Phase I · 1.5 years</span>
+                <h4>1st Professional</h4>
+                <p>Anatomy, Physiology and Biochemistry — written, practical and viva examinations.</p>
+                <span class="tag tag-academic">Pre-clinical</span>
+              </article>
+              <article class="calendar-card">
+                <span class="mono">Phase II · 1 year</span>
+                <h4>2nd Professional</h4>
+                <p>Pharmacology &amp; Therapeutics and Forensic Medicine &amp; Toxicology.</p>
+                <span class="tag tag-academic">Para-clinical</span>
+              </article>
+              <article class="calendar-card">
+                <span class="mono">Phase III · 1 year</span>
+                <h4>3rd Professional</h4>
+                <p>Pathology, Microbiology and Community Medicine, including field training.</p>
+                <span class="tag tag-academic">Para-clinical &amp; community</span>
+              </article>
+              <article class="calendar-card">
+                <span class="mono">Phase IV · 1.5 years</span>
+                <h4>Final Professional</h4>
+                <p>Medicine &amp; Allied, Surgery &amp; Allied, and Gynaecology &amp; Obstetrics — written, clinical and OSCE.</p>
+                <span class="tag tag-admission">Clinical</span>
+              </article>
+            </div>
+
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn btn-primary btn-sm" href="/downloads/amcj-academic-calendar-2026-2031.ics" download>
+                <Icon name="calendar" size={15} /> Download calendar file (.ics)
+              </a>
+              <a class="btn btn-ghost btn-sm" href="/downloads/amcj-mbbs-programme-overview.txt" download>
+                <Icon name="download" size={15} /> Programme overview (.txt)
+              </a>
+              <a class="btn btn-ghost btn-sm" href="/notices/?notice=roadmap-2031">Read the roadmap notice <Icon name="arrow-up-right" size={14} /></a>
+            </div>
+            <p class="panel-note">
+              Calendar file contains phase-level milestones for planning, not official examination dates. Always
+              confirm dates with the Academic Section.
+            </p>
+          </div>
+
+          <!-- Ethics & MEU -->
+          <div class="tab-panel" role="tabpanel" data-tab-panel="ethics" hidden>
+            <div class="split" style="align-items:start">
+              <div>
+                <span class="eyebrow">Professional formation</span>
+                <h3 style="font-size:22px;margin-top:6px">Medical ethics &amp; the MEU</h3>
+                <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.75">
+                  The Medical Education Unit (MEU) supports faculty development, assessment quality and curriculum
+                  improvement, while clinical bioethics is woven through forensic medicine, ward rotations and
+                  professional examinations.
+                </p>
+                <ul class="check-list" style="margin-top:14px">
+                  <li><Icon name="check-circle" size={16} /> Informed consent, confidentiality and doctor–patient communication</li>
+                  <li><Icon name="check-circle" size={16} /> Research integrity and Institutional Ethical Review Board clearance</li>
+                  <li><Icon name="check-circle" size={16} /> OSCE design, standard-setting and examiner training</li>
+                  <li><Icon name="check-circle" size={16} /> Item writing, formative assessment and feedback practices</li>
+                  <li><Icon name="check-circle" size={16} /> Student mentoring and academic support</li>
+                </ul>
+              </div>
+              <div class="card card-glass">
+                <span class="icon-tile brass"><Icon name="award" size={21} /></span>
+                <h3 style="font-size:19px;margin-top:12px">MEU at a glance</h3>
+                <ul class="check-list" style="margin-top:12px">
+                  <li><Icon name="check" size={15} /> Faculty workshops on outcome-based education</li>
+                  <li><Icon name="check" size={15} /> OSCE / OSPE planning and examiner briefings</li>
+                  <li><Icon name="check" size={15} /> Question moderation and assessment review</li>
+                  <li><Icon name="check" size={15} /> Bioethics sessions linked to clinical cases</li>
+                </ul>
+                <a class="text-link" href="/student-life/#research" style="margin-top:14px">Research &amp; IERB <Icon name="arrow-right" size={15} /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION GUIDE -->
+  <section class="section section-alt" id="admission-guide">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Admission essentials"
+        title="Results, documents &amp; first-year books"
+        desc="Everything you need between receiving a merit-list place and walking into your first anatomy practical."
+      />
+
+      <div class="guide-grid">
+        <article class="guide-card" data-reveal>
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">Results</span>
+              <h3 style="margin-top:6px">Admission results</h3>
+            </div>
+            <span class="icon-tile"><Icon name="list-checks" size={20} /></span>
+          </div>
+          <div class="merit-list">
+            <a class="merit-row" href="/notices/?notice=merit-3">
+              <div><strong>Third merit list — MBBS 2025–2026</strong><span>17 April 2026</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a class="merit-row" href="/notices/?notice=merit-2">
+              <div><strong>Second merit list — MBBS 2025–2026</strong><span>15 March 2026</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a class="merit-row" href="/notices/?notice=foreign-quota">
+              <div><strong>DGME foreign student quota guidance</strong><span>18 February 2026</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a class="merit-row" href="/notices/">
+              <div><strong>All admission notices</strong><span>Official notice archive</span></div>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+          <p class="panel-note">Merit lists open as notice summaries. Always verify the official PDF and reporting deadline with the admission office.</p>
+        </article>
+
+        <article class="guide-card" data-reveal style="--d:70ms">
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">Interactive checklist</span>
+              <h3 style="margin-top:6px">Required documents</h3>
+            </div>
+            <span class="icon-tile brass"><Icon name="file-check" size={20} /></span>
+          </div>
+          <div class="checklist" data-checklist>
+            {
+              admissionChecklist.map((item, i) => (
+                <label class="check-item">
+                  <input type="checkbox" value={item} data-checklist-item={i} />
+                  <span>{item}</span>
+                </label>
+              ))
+            }
+          </div>
+          <div class="checklist-progress">
+            <div class="checklist-progress-top">
+              <span>Your pack progress <strong data-checklist-count>0 of {admissionChecklist.length} ready</strong></span>
+              <button class="text-link" type="button" data-checklist-reset style="border:0;background:none;padding:0;font-size:12px">
+                <Icon name="rotate-ccw" size={13} /> Reset
+              </button>
+            </div>
+            <div class="meter" data-checklist-bar role="progressbar" aria-label="Admission pack checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          </div>
+          <p class="panel-note">Checklist progress is saved in this browser only. Always confirm the current document list with the admission office.</p>
+        </article>
+
+        <article class="guide-card" data-reveal>
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">Phase I reading</span>
+              <h3 style="margin-top:6px">First-year book list</h3>
+            </div>
+            <span class="icon-tile"><Icon name="book-open" size={20} /></span>
+          </div>
+          <div class="book-list">
+            {
+              firstYearBooks.map((book) => (
+                <div class="book-row">
+                  <span class="tag tag-academic">{book.subject}</span>
+                  <div><strong>{book.book}</strong><span>{book.note}</span></div>
+                </div>
+              ))
+            }
+          </div>
+          <a class="text-link" href="/downloads/amcj-admission-checklist.txt" download style="margin-top:14px">
+            <Icon name="download" size={14} /> Download book &amp; document checklist (.txt)
+          </a>
+        </article>
+
+        <article class="guide-card" data-reveal style="--d:70ms">
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">Before you arrive</span>
+              <h3 style="margin-top:6px">Student essentials</h3>
+            </div>
+            <span class="icon-tile brass"><Icon name="check-circle" size={20} /></span>
+          </div>
+          <div class="essential-grid">
+            {
+              studentEssentials.map((item) => (
+                <div class="essential-item">
+                  <span class="icon-tile sm"><Icon name="check" size={15} /></span>
+                  <div><strong>{item.name}</strong><span>{item.note}</span></div>
+                </div>
+              ))
+            }
+          </div>
+          <p class="panel-note">Hostel residents should coordinate bedding and room allocation with the Hostel &amp; Student Welfare office before arrival.</p>
+        </article>
+
+        <div class="guide-card wide">
+          <div class="help-strip" style="margin-top:0;border:0;padding:0;background:transparent;backdrop-filter:none">
+            <div>
+              <strong>Admission help desk</strong>
+              <span>Admissions &amp; Foreign Student Desk · {site.email} · {site.phones[0]} · Sun–Thu, 08:00–14:30</span>
+            </div>
+            <div class="help-strip-actions">
+              <a class="btn btn-ghost btn-sm" href={`mailto:${site.email}`}><Icon name="mail" size={15} /> Email admissions</a>
+              <a class="btn btn-primary btn-sm" href="/notices/#apply">Go to online admission desk <Icon name="arrow-right" size={15} /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNATIONAL DESK -->
+  <section class="section" id="international-desk">
+    <div class="container">
+      <SectionHeading
+        eyebrow="International students · SAARC &amp; non-SAARC"
+        title="Why AMCJ, global recognition &amp; fees"
+        desc="Apply directly via DGME equivalence or through the AMCJ Foreign Student Desk. Here is how recognition, the process and the indicative package fit together."
+      />
+
+      <div class="intl-layout">
+        <div class="intl-main">
+          <article class="intl-card" data-reveal>
+            <span class="eyebrow">Why AMCJ</span>
+            <h3 style="margin-top:6px">A disciplined campus with a global outlook</h3>
+            <p>
+              AMCJ combines a structured cantonment campus, a 500-bedded teaching hospital and small-group teaching
+              with a dedicated Foreign Student Desk. International students join a residential community of
+              Bangladeshi and overseas peers, with hostel, dining and campus Wi-Fi included in the package.
+            </p>
+            <ul class="check-list" style="margin-top:12px">
+              <li><Icon name="check-circle" size={16} /> Dedicated Foreign Student Desk for international applicants</li>
+              <li><Icon name="check-circle" size={16} /> 500-bedded teaching hospital and 11 departments</li>
+              <li><Icon name="check-circle" size={16} /> Separate male and female campus hostels</li>
+              <li><Icon name="check-circle" size={16} /> Guidance for DGME equivalence and documentation</li>
+            </ul>
+          </article>
+
+          <article class="intl-card" data-reveal>
+            <span class="eyebrow">Global recognition</span>
+            <h3 style="margin-top:6px">Recognised for international pathways</h3>
+            <p>
+              AMCJ is recognised by BMDC, affiliated with BUP and listed in WDOMS / ECFMG. Graduates pursue
+              licensing and postgraduate pathways including USMLE / ECFMG, PLAB and Canadian MCC — subject to each
+              destination authority’s requirements.
+            </p>
+            <div class="recognition-grid">
+              <div class="recognition-item"><Icon name="check-circle" size={16} /> BMDC recognised</div>
+              <div class="recognition-item"><Icon name="check-circle" size={16} /> BUP affiliated</div>
+              <div class="recognition-item"><Icon name="check-circle" size={16} /> WDOMS / ECFMG listing</div>
+              <div class="recognition-item"><Icon name="check-circle" size={16} /> Canadian &amp; ECFMG approval noted in institutional profile</div>
+            </div>
+            <p class="panel-note">Recognition supports eligibility to sit licensing examinations; final licensure and registration depend on the relevant authority in each country.</p>
+          </article>
+
+          <article class="intl-card" data-reveal>
+            <span class="eyebrow">How to apply</span>
+            <h3 style="margin-top:6px">Two pathways, one desk</h3>
+            <p>Apply directly through DGME equivalence or let the AMCJ Foreign Student Desk guide your preliminary inquiry step by step.</p>
+            <div class="pathway-grid">
+              <div class="pathway">
+                <span class="step-no">Pathway 01</span>
+                <strong>Apply directly via DGME equivalence</strong>
+                <p>Submit your academic transcripts and equivalence documents through the Directorate General of Medical Education process.</p>
+              </div>
+              <div class="pathway">
+                <span class="step-no">Pathway 02</span>
+                <strong>Apply via the AMCJ Foreign Student Desk</strong>
+                <p>Start with the preliminary inquiry on this portal, then email your documents to international@amcj.edu.bd.</p>
+              </div>
+              <div class="pathway">
+                <span class="step-no">Step 03</span>
+                <strong>Document review</strong>
+                <p>Share SSC/HSC equivalents, English proficiency evidence, passport details and any DGME reference.</p>
+              </div>
+              <div class="pathway">
+                <span class="step-no">Step 04</span>
+                <strong>Admission &amp; arrival</strong>
+                <p>Complete DGME, BUP and BMDC requirements, confirm fees through official channels and join orientation.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="intl-fee" data-reveal style="--d:100ms">
+          <span class="eyebrow">Tuition &amp; hostel package</span>
+          <h3>Five-year MBBS for international students</h3>
+          <div class="price">USD 42,000 <small>/ 5-year package · indicative</small></div>
+          <p>
+            A combined tuition and hostel package for SAARC and non-SAARC international students, covering the
+            five-year MBBS programme and residential campus facilities.
+          </p>
+          <ul class="check-list">
+            <li><Icon name="check-circle" size={16} /> Tuition for the full five-year MBBS programme</li>
+            <li><Icon name="check-circle" size={16} /> Hostel accommodation on campus</li>
+            <li><Icon name="check-circle" size={16} /> Dining and campus Wi-Fi</li>
+            <li><Icon name="check-circle" size={16} /> Library, laboratory and digital commons access</li>
+          </ul>
+          <div class="intl-contact-box">
+            <strong style="color:var(--on-ink)">International Desk</strong><br />
+            <a href={`mailto:${site.intlEmail}`}><Icon name="mail" size={13} /> {site.intlEmail}</a><br />
+            <a href={`tel:${site.phones[0].replace(/[^+\d]/g, '')}`}><Icon name="phone" size={13} /> {site.phones[0]}</a>
+          </div>
+          <div class="hero-actions" style="margin-top:4px">
+            <a class="btn btn-light" href="/notices/#apply">Apply online <Icon name="arrow-right" size={16} /></a>
+            <a class="btn btn-outline-light" href="/notices/?notice=foreign-quota">Read foreign quota notice</a>
+          </div>
+          <p style="font-size:11.5px;line-height:1.55">
+            Indicative package for planning only. Confirm the current fee schedule, payment terms and inclusions
+            with the Foreign Student Desk before making any payment.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="section section-alt" id="research">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Research, IERB &amp; publications"
+        title="Inquiry that improves care"
+        desc="Faculty and students investigate questions that matter to patients and communities — with ethical oversight and a clear route to publication."
+      />
+
+      <div class="research-grid">
+        <article class="research-card" data-reveal>
+          <span class="icon-tile"><Icon name="microscope" size={21} /></span>
+          <span class="tag tag-academic">Research</span>
+          <h3>Clinical &amp; community research</h3>
+          <p>Projects grow from ward observations, laboratory questions and community field rotations, with faculty mentorship from concept to presentation.</p>
+          <ul class="check-list">
+            <li><Icon name="check" size={15} /> Antimicrobial stewardship &amp; infection prevention</li>
+            <li><Icon name="check" size={15} /> Maternal, newborn and child health</li>
+            <li><Icon name="check" size={15} /> Medical education &amp; assessment</li>
+          </ul>
+        </article>
+
+        <article class="research-card" data-reveal style="--d:70ms">
+          <span class="icon-tile brass"><Icon name="shield" size={21} /></span>
+          <span class="tag tag-admission">IERB</span>
+          <h3>Institutional Ethical Review Board</h3>
+          <p>The IERB oversees clinical and community health protocols, protecting participants and upholding research integrity across the college.</p>
+          <ul class="check-list">
+            <li><Icon name="check" size={15} /> Protocol review and ethics clearance</li>
+            <li><Icon name="check" size={15} /> Informed consent and data protection guidance</li>
+            <li><Icon name="check" size={15} /> Oversight of student and faculty studies</li>
+          </ul>
+        </article>
+
+        <article class="research-card" data-reveal style="--d:140ms">
+          <span class="icon-tile"><Icon name="file-text" size={21} /></span>
+          <span class="tag">JAMCJ · Magazine</span>
+          <h3>Publications &amp; the College Magazine</h3>
+          <p>Share findings through the peer-reviewed Journal of Army Medical College Jashore and the annual College Magazine’s literary, cultural and clinical chronicles.</p>
+          <ul class="check-list">
+            <li><Icon name="check" size={15} /> Original research, reviews and case series</li>
+            <li><Icon name="check" size={15} /> Student-authored work with faculty co-authors</li>
+            <li><Icon name="check" size={15} /> Annual College Magazine contributions</li>
+          </ul>
+          <a class="text-link" href="/academics/#jamcj" style="margin-top:auto">Explore JAMCJ <Icon name="arrow-right" size={15} /></a>
+        </article>
+      </div>
+
+      <h3 style="font-size:20px;margin-top:28px" data-reveal>How an IERB protocol moves forward</h3>
+      <div class="process-row" data-reveal>
+        <div class="process-step"><span class="mono">01</span><strong>Concept &amp; supervisor</strong><span>Frame a clear question and agree on a faculty supervisor.</span></div>
+        <div class="process-step"><span class="mono">02</span><strong>Protocol &amp; IERB</strong><span>Prepare the protocol, consent forms and data plan for review.</span></div>
+        <div class="process-step"><span class="mono">03</span><strong>Collect &amp; analyse</strong><span>Collect data ethically, store it securely and analyse with guidance.</span></div>
+        <div class="process-step"><span class="mono">04</span><strong>Publish &amp; present</strong><span>Submit to JAMCJ or the College Magazine and present at seminars.</span></div>
+      </div>
+      <p class="panel-note" style="margin-top:12px">Review timelines and submission requirements are set by the IERB and editorial desk. Contact the college administration for current forms.</p>
+    </div>
+  </section>
+
+  <!-- CAMPUS LIFE -->
+  <section class="section" id="campus-life">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Campus life"
+        title="Library, labs, hostel &amp; daily life"
+        desc="A residential campus inside Jashore Cantonment, with study spaces, practical laboratories and separate hostels for male and female students."
+      />
+
+      <div class="campus-grid">
+        <article class="campus-card" data-reveal>
+          <div class="campus-card-media">
+            <Image src={images.auditorium} alt="A full auditorium during a teaching session at AMCJ" loading="lazy" decoding="async" />
+          </div>
+          <div class="campus-card-body">
+            <span class="icon-tile"><Icon name="book-open" size={20} /></span>
+            <h3>Central Library</h3>
+            <p>12,000+ medical volumes, quiet reading halls and access to the digital commons, e-library and BUP-style question bank.</p>
+            <ul class="check-list">
+              <li><Icon name="check" size={15} /> 12,000+ medical volumes</li>
+              <li><Icon name="check" size={15} /> Quiet reading halls</li>
+              <li><Icon name="check" size={15} /> E-library &amp; question bank access</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="campus-card" data-reveal style="--d:80ms">
+          <div class="campus-card-media">
+            <Image src={images['anatomy-lab']} alt="Students at digital dissection tables in the anatomy lab" loading="lazy" decoding="async" />
+          </div>
+          <div class="campus-card-body">
+            <span class="icon-tile brass"><Icon name="flask" size={20} /></span>
+            <h3>Laboratories</h3>
+            <p>Histology, physiology, pathology and clinical skill labs give every phase a practical, hands-on learning base.</p>
+            <ul class="check-list">
+              <li><Icon name="check" size={15} /> Histology &amp; pathology slide labs</li>
+              <li><Icon name="check" size={15} /> Physiology &amp; clinical skills labs</li>
+              <li><Icon name="check" size={15} /> Digital anatomy tables</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="campus-card" data-reveal style="--d:160ms">
+          <div class="campus-card-media">
+            <Image src={images.students} alt="AMCJ students together at a campus event" loading="lazy" decoding="async" />
+          </div>
+          <div class="campus-card-body">
+            <span class="icon-tile"><Icon name="building" size={20} /></span>
+            <h3>Student Hostels</h3>
+            <p>Two well-furnished, separate hostels for male and female students are located on campus, with dining and Wi-Fi.</p>
+            <ul class="check-list">
+              <li><Icon name="check" size={15} /> Separate male and female hostels</li>
+              <li><Icon name="check" size={15} /> Dining &amp; campus Wi-Fi</li>
+              <li><Icon name="check" size={15} /> Secure cantonment campus</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="help-strip" data-reveal>
+        <div>
+          <strong>Want to see campus life in motion?</strong>
+          <span>Browse the photo gallery and local video reels — from the anatomy lab to AMR Awareness Week.</span>
+        </div>
+        <div class="help-strip-actions">
+          <a class="btn btn-ghost btn-sm" href="/media/#photo-gallery"><Icon name="camera" size={15} /> Photo gallery</a>
+          <a class="btn btn-primary btn-sm" href="/media/#video-gallery"><Icon name="video" size={15} /> Video reels</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div>
+          <span class="eyebrow">Your next step</span>
+          <h2>Ready to join the AMCJ community?</h2>
+          <p>Start a preliminary inquiry with the Foreign Student Desk, or check the latest admission notices and document checklist.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/notices/#apply">Apply online <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-outline-light" href="/notices/#prospectus">Prospectus &amp; fees</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

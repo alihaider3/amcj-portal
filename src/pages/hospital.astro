@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { departments, events, leaders } from '../data/site';
+
+const hospitalJson = JSON.stringify({ departments, leaders, events }).replace(/</g, '\\u003c');
+const eventSlug = (category: string) => category.toLowerCase().replace(/\s+/g, '-');
+const wardCards = [
+  { mono: '180 + 180 + 140 beds', title: 'Inpatient wards', text: 'Medicine & allied, surgery & allied, and gynaecology & obstetrics wards.' },
+  { mono: 'Critical care', title: 'ICU & CCU', text: 'Supervised exposure to acute medicine, monitoring and critical care.' },
+  { mono: 'Surgical training', title: 'Modular operating theatres', text: 'General, orthopaedic, ophthalmic and ENT surgical experience.' },
+  { mono: 'Maternal & newborn', title: 'Labor suite & NICU', text: 'Antenatal care, labor ward management, gynaecological surgery and neonatology.' },
+];
+---
+
+<BaseLayout
+  title="Hospital, Leadership & Events"
+  description="Explore the 500-bedded Army Medical College Hospital Jashore, its 11 academic and clinical departments, messages from the Chairman, CEO and Principal, and campus news and events."
+>
+  <PageHero
+    eyebrow="500-bedded teaching hospital"
+    titleHtml="Army Medical College <span class='grad'>Hospital Jashore</span>"
+    current="Hospital"
+    lead="Foundation stone inaugurated by the Chief of Army Staff, the teaching hospital delivers specialised inpatient, ICU, surgical and outpatient care alongside bedside MBBS clinical training."
+    image={images['hospital-campus']}
+    imageAlt="The 500-bedded Army Medical College Hospital Jashore complex"
+    imageKicker="Teaching hospital · Jashore Cantonment"
+    imageCaption="Inpatient wards, ICU & CCU, modular operating theatres, labor suite and outpatient clinics."
+  >
+    <a class="btn btn-primary" slot="actions" href="#departments">
+      Explore departments <Icon name="arrow-down" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="#leadership">Leadership messages</a>
+
+    <span class="hero-chip" slot="meta"><Icon name="hospital" size={14} /> 500 beds</span>
+    <span class="hero-chip" slot="meta"><Icon name="layers" size={14} /> 11 departments</span>
+    <span class="hero-chip" slot="meta"><Icon name="heart" size={14} /> 180 · 180 · 140 bed split</span>
+    <span class="hero-chip" slot="meta"><Icon name="stethoscope" size={14} /> Bedside MBBS training</span>
+  </PageHero>
+
+  <!-- HOSPITAL OVERVIEW -->
+  <section class="section section-top-0" id="hospital">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Clinical care &amp; training"
+        title="Where clinical learning happens at the bedside"
+        desc="The hospital brings together inpatient wards, critical care, modular operating theatres and outpatient services — all within the Jashore Cantonment campus."
+      />
+      <div class="hospital-ward-grid">
+        {
+          wardCards.map((ward, i) => (
+            <article class="ward-card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="mono">{ward.mono}</span>
+              <strong>{ward.title}</strong>
+              <span>{ward.text}</span>
+            </article>
+          ))
+        }
+      </div>
+      <div class="help-strip" data-reveal>
+        <div>
+          <strong>Learning in every department</strong>
+          <span>Pre-clinical and para-clinical labs build the foundation; clinical rotations in medicine, surgery, gynaecology and community medicine complete it.</span>
+        </div>
+        <div class="help-strip-actions">
+          <a class="btn btn-ghost btn-sm" href="/academics/#curriculum">View curriculum <Icon name="arrow-right" size={14} /></a>
+          <a class="btn btn-ghost btn-sm" href="/media/#photo-gallery">Photo gallery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section class="section section-alt" id="departments">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Academic &amp; clinical departments"
+        title="All departments (11)"
+        desc="Filter by pre-clinical, para-clinical, clinical or community medicine, then open a department for its facilities and learning opportunities."
+      />
+
+      <div class="notice-toolbar" data-reveal>
+        <div class="chip-row" data-filter-group="departments" role="group" aria-label="Filter departments by group">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All departments</button>
+          <button class="chip" type="button" data-filter="pre-clinical" aria-pressed="false">Pre-Clinical</button>
+          <button class="chip" type="button" data-filter="para-clinical" aria-pressed="false">Para-Clinical</button>
+          <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical</button>
+          <button class="chip" type="button" data-filter="community" aria-pressed="false">Community</button>
+        </div>
+        <div class="search-field" style="flex:1 1 220px">
+          <Icon name="search" size={17} />
+          <input class="input" type="search" placeholder="Search departments or services…" aria-label="Search departments" data-filter-search="departments" />
+        </div>
+      </div>
+      <p class="notice-result-count" aria-live="polite">Showing <span data-filter-count="departments">{departments.length}</span> of <span data-filter-total="departments">{departments.length}</span> departments</p>
+
+      <div class="dept-grid">
+        {
+          departments.map((dept) => (
+            <article
+              class="dept-card"
+              data-filter-item
+              data-group="departments"
+              data-cats={dept.group.toLowerCase()}
+              data-search={`${dept.name} ${dept.group} ${dept.tagline} ${dept.desc} ${dept.services.join(' ')} ${dept.beds || ''}`}
+            >
+              <div class="dept-card-head">
+                <span class="icon-tile"><Icon name={dept.icon} size={21} /></span>
+                <span class="tag tag-academic">{dept.beds || dept.group}</span>
+              </div>
+              <h3>{dept.name}</h3>
+              <span class="dept-tagline">{dept.tagline}</span>
+              <p>{dept.desc}</p>
+              <button class="text-link" type="button" data-open-dept={dept.id} style="border:0;background:none;padding:0;text-align:left">
+                Department details <Icon name="arrow-right" size={15} />
+              </button>
+            </article>
+          ))
+        }
+        <div class="empty-state" data-filter-empty="departments" hidden>
+          <span class="icon-tile"><Icon name="search" size={20} /></span>
+          <h3>No departments match those filters</h3>
+          <p>Try a different group or clear the search term.</p>
+        </div>
+      </div>
+      <p class="panel-note" style="margin-top:14px">
+        Departments span the pre-clinical, para-clinical and clinical phases of the MBBS programme. Bed allocations
+        reflect the approved design brief; confirm current services with hospital administration.
+      </p>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section" id="leadership">
+    <div class="container">
+      <SectionHeading
+        eyebrow="College leadership"
+        title="Messages from our leadership"
+        desc="The Chairman, Chief Executive Officer and Principal share their priorities for medical education, clinical training and campus life at AMCJ."
+      />
+
+      <div class="leader-grid">
+        {
+          leaders.map((leader, i) => (
+            <article class="leader-card" id={leader.id} data-reveal style={`--d:${i * 80}ms`}>
+              <div class="leader-photo">
+                <Image src={images[leader.image as keyof typeof images]} alt={`Portrait of ${leader.name}, ${leader.role}`} loading="lazy" decoding="async" />
+                <span class="leader-role-tag">{leader.role}</span>
+              </div>
+              <div class="leader-body">
+                <h3>{leader.name}</h3>
+                <p class="leader-sub">{leader.creds}<br />{leader.sub}</p>
+                <blockquote class="leader-quote">“{leader.quote}”</blockquote>
+                <button class="text-link" type="button" data-open-leader={leader.id} style="border:0;background:none;padding:14px 0 0;text-align:left">
+                  Read full message <Icon name="arrow-right" size={15} />
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS & EVENTS -->
+  <section class="section section-alt" id="events">
+    <div class="container">
+      <SectionHeading
+        eyebrow="News &amp; current events"
+        title="Life around the campus"
+        desc="Seminars, ceremonies, visits and national observances that bring the AMCJ community together."
+      >
+        <a class="btn btn-ghost btn-sm" slot="action" href="/media/#photo-gallery">
+          Photo archive <Icon name="camera" size={15} />
+        </a>
+      </SectionHeading>
+
+      <div class="notice-toolbar" data-reveal>
+        <div class="chip-row" data-filter-group="events" role="group" aria-label="Filter news and events by category">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All updates</button>
+          <button class="chip" type="button" data-filter="events" aria-pressed="false">Events</button>
+          <button class="chip" type="button" data-filter="ceremony" aria-pressed="false">Ceremony</button>
+          <button class="chip" type="button" data-filter="campus-news" aria-pressed="false">Campus News</button>
+        </div>
+      </div>
+      <p class="notice-result-count" aria-live="polite">Showing <span data-filter-count="events">{events.length}</span> of <span data-filter-total="events">{events.length}</span> updates</p>
+
+      <div class="news-grid">
+        {
+          events.map((item) => (
+            <article
+              class="news-card"
+              data-event-id={item.id}
+              data-filter-item
+              data-group="events"
+              data-cats={eventSlug(item.category)}
+              data-search={`${item.title} ${item.category} ${item.excerpt} ${item.dateLabel}`}
+            >
+              <div class="news-media">
+                <Image src={images[item.image as keyof typeof images]} alt={item.title} loading="lazy" decoding="async" />
+                <span class="tag">{item.category}</span>
+              </div>
+              <div class="news-body">
+                <span class="news-date">{item.dateLabel}</span>
+                <h3>{item.title}</h3>
+                <p>{item.excerpt}</p>
+                <button class="text-link" type="button" data-open-event={item.id} style="border:0;background:none;padding:10px 0 0;text-align:left">
+                  Read update <Icon name="arrow-right" size={15} />
+                </button>
+              </div>
+            </article>
+          ))
+        }
+        <div class="empty-state" data-filter-empty="events" hidden>
+          <span class="icon-tile"><Icon name="calendar" size={20} /></span>
+          <h3>No updates in this category</h3>
+          <p>Choose “All updates” to see every news item and event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div>
+          <span class="eyebrow">Learn with us</span>
+          <h2>Train at a teaching hospital built around bedside learning.</h2>
+          <p>Explore the five-year MBBS curriculum, check admission notices, or contact the administration for hospital and academic inquiries.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/academics/#curriculum">Explore curriculum <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-outline-light" href="/about/#contact">Contact administration</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="hospital-data" set:html={hospitalJson} />
+</BaseLayout>

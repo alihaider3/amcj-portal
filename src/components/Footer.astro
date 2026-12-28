@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { pages, site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-head">
+          <span class="brand-mark" aria-hidden="true"><Icon name="medical" size={20} /></span>
+          <span class="brand-name">Army Medical College Jashore</span>
+        </div>
+        <p>
+          Jashore Cantonment, Bangladesh. Owned by Army Welfare Trust (AWT) of Bangladesh Army, affiliated with BUP &amp; BMDC.
+        </p>
+        <div class="footer-social">
+          <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook <Icon name="arrow-up-right" size={12} /></a>
+          <a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube <Icon name="arrow-up-right" size={12} /></a>
+          <a href={site.website} target="_blank" rel="noopener noreferrer">amcj.edu.bd <Icon name="arrow-up-right" size={12} /></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          {pages.map((page) => <li><a href={page.href}>{page.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Important links</h3>
+        <ul>
+          <li><a href="/notices/#apply">Foreign Student Desk</a></li>
+          <li><a href="/notices/#prospectus">Prospectus &amp; fees</a></li>
+          <li><a href="/academics/#question-bank">BUP question bank</a></li>
+          <li><a href="/academics/#e-library">E-library</a></li>
+          <li><a href="/student-life/#campus-life">Library, labs &amp; hostel</a></li>
+          <li><a href="/media/#careers">Careers</a></li>
+          <li><a href="/directory/">All pages</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-contact">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li><a href={`tel:${site.phones[0].replace(/[^+\d]/g, '')}`}>{site.phones[0]}</a></li>
+          <li><a href={`tel:${site.phones[1].replace(/[^+\d]/g, '')}`}>{site.phones[1]}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>{site.hours}</span></li>
+        </ul>
+        <p class="footer-note">
+          <strong>Demonstration portal.</strong> Forms keep entries in this browser only and send no data. Verify official notices, fees and circulars with AMCJ.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Army Medical College Jashore (AMCJ). All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="/media/#legal">Privacy</a>
+        <a href="/media/#legal">Terms</a>
+        <a href="/media/#legal">Accessibility</a>
+        <a href="/directory/">Directory</a>
+        <a href="#top" data-back-to-top>Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>

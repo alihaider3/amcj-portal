@@ -1,0 +1,88 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  eyebrow: string;
+  titleHtml: string;
+  current: string;
+  lead: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imageKicker?: string;
+  imageCaption?: string;
+  imagePosition?: string;
+}
+
+const {
+  eyebrow,
+  titleHtml,
+  current,
+  lead,
+  image,
+  imageAlt = '',
+  imageKicker = 'AMCJ · Jashore Cantonment',
+  imageCaption = '',
+  imagePosition = 'center',
+} = Astro.props;
+
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class:list={['page-hero-tile', { 'has-image': Boolean(image), 'no-image': !image, 'has-visual': hasVisual }]}>
+      {
+        image && (
+          <Image
+            class="page-hero-bg"
+            src={image}
+            alt={imageAlt}
+            loading="eager"
+            decoding="async"
+            style={`object-position: ${imagePosition};`}
+          />
+        )
+      }
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+
+      <div class="page-hero-inner">
+        <div class="page-hero-copy">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <span aria-current="page">{current}</span>
+          </nav>
+          <span class="eyebrow">{eyebrow}</span>
+          <h1 set:html={titleHtml} />
+          <p class="page-hero-lead">{lead}</p>
+
+          <div class="page-hero-actions">
+            <slot name="actions" />
+          </div>
+
+          <div class="page-hero-meta">
+            <slot name="meta" />
+          </div>
+        </div>
+
+        {
+          hasVisual && (
+            <div class="page-hero-visual">
+              <slot name="visual" />
+            </div>
+          )
+        }
+      </div>
+
+      {
+        image && imageCaption && (
+          <div class="page-hero-caption">
+            <span>{imageCaption}</span>
+            <span class="mono">{imageKicker}</span>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

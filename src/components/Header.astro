@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import Ticker from './Ticker.astro';
+import { nav, site } from '../data/site';
+const drawerExtras = [
+  { label: 'Student Life', href: '/student-life/' },
+  { label: 'Media & Alumni', href: '/media/' },
+];
+---
+
+<header class="site-header" id="header-sticky">
+  <div class="header-bar-wrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="/" class="brand" aria-label="Army Medical College Jashore — home">
+        <span class="brand-mark" aria-hidden="true"><Icon name="medical" size={20} /></span>
+        <span class="brand-text">
+          <span class="brand-name">Army Medical College Jashore</span>
+          <span class="brand-sub">TOWARDS EXCELLENCE • EST. 2015</span>
+        </span>
+      </a>
+
+      <div class="nav-links" id="site-nav">
+        {nav.map((item) => <a class="nav-link" href={item.href} data-nav-link>{item.label}</a>)}
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-icon search-btn" type="button" data-open-search aria-label="Search the portal" title="Search (Ctrl + K)">
+          <Icon name="search" size={18} />
+        </button>
+        <button class="btn-icon theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Toggle dark mode">
+          <Icon name="sun" size={18} class="icon-sun" />
+          <Icon name="moon" size={18} class="icon-moon" />
+        </button>
+        <a href="/notices/#apply" class="btn btn-primary header-cta">Foreign Student Desk</a>
+        <button
+          class="menu-toggle"
+          id="menu-btn"
+          type="button"
+          data-menu-toggle
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <Ticker />
+
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-menu-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site menu">
+      <div class="drawer-head">
+        <a class="brand" href="/" aria-label="Army Medical College Jashore — home">
+          <span class="brand-mark" aria-hidden="true"><Icon name="medical" size={19} /></span>
+          <span class="brand-text">
+            <span class="brand-name">Army Medical College Jashore</span>
+            <span class="brand-sub">TOWARDS EXCELLENCE • EST. 2015</span>
+          </span>
+        </a>
+        <button class="btn-icon" type="button" data-menu-close aria-label="Close navigation menu">
+          <Icon name="x" size={18} />
+        </button>
+      </div>
+      <div class="drawer-body">
+        <nav class="drawer-nav" aria-label="Mobile navigation">
+          <a class="drawer-link" href="/" data-nav-link>Home <Icon name="chevron-right" size={16} /></a>
+          {nav.map((item) => (
+            <a class="drawer-link" href={item.href} data-nav-link>
+              {item.label} <Icon name="chevron-right" size={16} />
+            </a>
+          ))}
+          {drawerExtras.map((item) => (
+            <a class="drawer-link" href={item.href} data-nav-link>
+              {item.label} <Icon name="chevron-right" size={16} />
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div class="drawer-foot">
+        <a class="btn btn-primary btn-block" href="/notices/#apply">
+          Foreign Student Desk <Icon name="arrow-right" size={16} />
+        </a>
+        <div class="drawer-contact">
+          <a href={`tel:${site.phones[0].replace(/[^+\d]/g, '')}`}><Icon name="phone" size={13} /> {site.phones[0]}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={13} /> {site.email}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</header>

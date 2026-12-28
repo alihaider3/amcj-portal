@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  desc?: string;
+}
+const { eyebrow, title, desc } = Astro.props;
+const hasDesc = desc || Astro.slots.has('desc');
+const hasAction = Astro.slots.has('action');
+---
+
+<div class="section-head" data-reveal>
+  <div class="sec-copy">
+    <span class="eyebrow">{eyebrow}</span>
+    <h2 class="sec-title">{title}</h2>
+    {hasDesc && <p class="sec-desc">{desc ?? <slot name="desc" />}</p>}
+  </div>
+  {hasAction && <div class="sec-action"><slot name="action" /></div>}
+</div>

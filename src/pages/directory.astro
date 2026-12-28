@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { directoryEntries, directoryGroups, directoryQuickLinks } from '../data/site';
+---
+
+<BaseLayout
+  title="All Pages Directory"
+  description="Searchable index of every page and section on the AMCJ portal — 58 institutional destinations across About, Academics, Admission, International, Research, Campus Life, News and Media, and Legal."
+>
+  <PageHero
+    eyebrow="Sitemap &amp; searchable index"
+    titleHtml="All pages — <span class='grad'>AMCJ portal</span>"
+    current="Directory"
+    lead="Every page and section of the AMCJ portal in one searchable index — 58 institutional destinations across eight groups, plus quick links to the primary pages."
+  >
+    <a class="btn btn-primary" slot="actions" href="#directory-index">
+      Browse the index <Icon name="arrow-down" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="/">Back to home</a>
+
+    <span class="hero-chip" slot="meta"><Icon name="layers" size={14} /> {directoryEntries.length} institutional sections</span>
+    <span class="hero-chip" slot="meta"><Icon name="file-text" size={14} /> {directoryGroups.length} directory groups</span>
+    <span class="hero-chip" slot="meta"><Icon name="check-circle" size={14} /> Deep links verified across the portal</span>
+
+    <div class="hero-panel" slot="visual">
+      <span class="eyebrow">Portal map</span>
+      <h2 style="font-size:clamp(1.35rem,2.2vw,1.75rem);margin-top:8px">Find exactly what you need</h2>
+      <p style="margin-top:8px;color:var(--text-2);font-size:13.5px;line-height:1.68">
+        Search by title or topic, filter by group, and jump straight to the relevant section — every entry resolves
+        to a live page or anchor on this portal.
+      </p>
+      <div class="hero-panel-grid" style="margin-top:16px">
+        <div class="hero-panel-stat"><strong>{directoryEntries.length}</strong><span>indexed sections</span></div>
+        <div class="hero-panel-stat"><strong>{directoryGroups.length}</strong><span>directory groups</span></div>
+        <div class="hero-panel-stat"><strong>08</strong><span>main portal pages</span></div>
+        <div class="hero-panel-stat"><strong>06</strong><span>official circulars</span></div>
+      </div>
+      <div class="dept-chip-grid" style="margin-top:16px">
+        {directoryGroups.map((group) => <span class="dept-chip" style="cursor:default">{group.group}</span>)}
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="section section-top-0" id="directory-index" data-directory>
+    <div class="container">
+      <SectionHeading
+        eyebrow="Search &amp; filter"
+        title="Find any page or section"
+        desc="Search across all 58 sections by title, description or keyword, or narrow the list to one group."
+      />
+
+      <div class="dir-search-row" data-reveal>
+        <div class="search-field">
+          <Icon name="search" size={18} />
+          <input class="input" type="search" placeholder="Search the directory — try “hostel”, “merit list”, “governance”…" aria-label="Search the directory" data-dir-search />
+        </div>
+      </div>
+      <div class="chip-row" data-dir-filters role="group" aria-label="Filter directory by group" style="margin-bottom:18px" data-reveal>
+        <button class="chip" type="button" data-dir-filter="all" aria-pressed="true">All groups</button>
+        {
+          directoryGroups.map((group) => (
+            <button class="chip" type="button" data-dir-filter={group.group} aria-pressed="false">{group.group}</button>
+          ))
+        }
+      </div>
+      <p class="notice-result-count" aria-live="polite">Showing <span data-dir-count>{directoryEntries.length}</span> of <span data-dir-total>{directoryEntries.length}</span> indexed sections · {directoryGroups.length} groups</p>
+
+      <div class="dir-quick" data-reveal>
+        {
+          directoryQuickLinks.map((link) => (
+            <a class="dir-quick-card" href={link.href}>
+              <div><strong>{link.title}</strong><span>{link.desc}</span></div>
+              <Icon name="arrow-up-right" size={18} />
+            </a>
+          ))
+        }
+      </div>
+
+      {
+        directoryGroups.map((group) => (
+          <section class="dir-group" data-dir-group={group.group} aria-labelledby={`dir-${group.group.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
+            <div class="dir-group-head">
+              <span class="icon-tile sm"><Icon name={group.icon} size={18} /></span>
+              <h2 id={`dir-${group.group.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{group.group}</h2>
+              <span class="count" data-dir-group-count>{group.entries.length} shown</span>
+            </div>
+            <div class="dir-grid">
+              {
+                group.entries.map((entry) => (
+                  <a
+                    class="dir-card"
+                    href={entry.href}
+                    data-dir-card
+                    data-group={group.group}
+                    data-search={`${entry.title} ${entry.desc} ${entry.keywords || ''} ${group.group}`}
+                  >
+                    <div>
+                      <strong>{entry.title}</strong>
+                      <span>{entry.desc}</span>
+                    </div>
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                ))
+              }
+            </div>
+          </section>
+        ))
+      }
+
+      <div class="dir-empty" data-dir-empty hidden>
+        <span class="icon-tile brass"><Icon name="search" size={20} /></span>
+        <h3>No pages match your search</h3>
+        <p>Try a broader keyword or clear the search and group filter.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-dir-clear>Clear search &amp; filters</button>
+      </div>
+
+      <p class="panel-note" style="margin-top:18px">
+        The 58 indexed sections above are grouped as in the approved AMCJ directory; the three primary quick links
+        (Home, About and Notices) sit at the top. Use the header search (or press <kbd class="search-kbd">/</kbd>)
+        for a global search across pages, notices, courses, departments, events and careers.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

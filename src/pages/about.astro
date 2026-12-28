@@ -1,0 +1,491 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { governance, leaders, site } from '../data/site';
+
+const facts = [
+  ['Name of institution', 'Army Medical College Jashore (AMCJ)'],
+  ['Location', 'Jashore Cantonment, Jashore 7403, Bangladesh'],
+  ['Year of establishment', '2015 · 10 January'],
+  ['Owner', 'Army Welfare Trust (AWT), Bangladesh Army'],
+  ['Affiliation', 'Bangladesh University of Professionals (BUP)'],
+  ['Recognition', 'BMDC · University of Dhaka · WDOMS / ECFMG listing'],
+  ['Course offered', 'Bachelor of Medicine and Bachelor of Surgery (MBBS)'],
+  ['Course duration', '5 years, followed by a 1-year clinical internship'],
+  ['Annual intake', '60 students per session'],
+  ['Campus', '10.5 acres · residential · co-education'],
+  ['Teaching hospital', '500-bedded Army Medical College Hospital Jashore'],
+  ['Hostels', '02 separate, well-furnished male and female hostels'],
+];
+---
+
+<BaseLayout
+  title="About, Governance & Campus"
+  description="Learn about Army Medical College Jashore — established 10 January 2015 under Army Welfare Trust, affiliated with BUP and recognised by BMDC. Explore mission, governance, campus infrastructure and contact details."
+>
+  <PageHero
+    eyebrow="Institutional history · Est. 10 Jan 2015"
+    titleHtml="About <span class='grad'>Army Medical College Jashore</span>"
+    current="About"
+    lead="Established on 10 January 2015 inside Jashore Cantonment under the Army Welfare Trust (AWT) of Bangladesh Army, AMCJ is affiliated with Bangladesh University of Professionals (BUP) and recognised by BMDC, with WDOMS / ECFMG listing."
+    image={images['hero-campus']}
+    imageAlt="AMCJ campus courtyard with students walking between academic blocks"
+    imageKicker="Jashore Cantonment · 7403"
+    imageCaption="A disciplined cantonment campus built around academic blocks, laboratories and the teaching hospital."
+  >
+    <a class="btn btn-primary" slot="actions" href="#governance">
+      Explore governance <Icon name="arrow-down" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="#contact">Contact the office</a>
+
+    <span class="hero-chip" slot="meta"><Icon name="shield" size={14} /> AWT-owned</span>
+    <span class="hero-chip" slot="meta"><Icon name="graduation-cap" size={14} /> BUP affiliated</span>
+    <span class="hero-chip" slot="meta"><Icon name="check-circle" size={14} /> BMDC recognised</span>
+    <span class="hero-chip" slot="meta"><Icon name="map-pin" size={14} /> 10.5-acre campus</span>
+  </PageHero>
+
+  <!-- HISTORY -->
+  <section class="section" id="history">
+    <div class="container">
+      <div class="split">
+        <div data-reveal>
+          <span class="eyebrow">Our story</span>
+          <h2 class="sec-title" style="margin-bottom:14px">A college built for service and clinical excellence</h2>
+          <p class="lead" style="margin-bottom:22px">
+            Army Medical College Jashore is a private medical college owned by Army Welfare Trust (AWT) of
+            Bangladesh Army. It was established on 10 January 2015 with the approval of the Ministry of Health
+            and Family Welfare and functions under the supervision of AWT and Area Headquarters Jashore.
+          </p>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-year">10 January 2015</span>
+              <h3>AMCJ is established</h3>
+              <p>
+                Approved by the Ministry of Health and Family Welfare, AMCJ opens inside Jashore Cantonment under
+                the Army Welfare Trust of Bangladesh Army.
+              </p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-year">Academic foundation</span>
+              <h3>BUP affiliation &amp; BMDC recognition</h3>
+              <p>
+                The college is affiliated with Bangladesh University of Professionals (BUP) and recognised by the
+                Bangladesh Medical and Dental Council (BMDC), following the BMDC MBBS curriculum.
+              </p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-year">Teaching hospital</span>
+              <h3>500-bedded hospital complex</h3>
+              <p>
+                The foundation stone of the 500-bedded Army Medical College Hospital Jashore is inaugurated by the
+                Chief of Army Staff, expanding bedside clinical training across 11 departments.
+              </p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-year">2026</span>
+              <h3>Sixth batch completes internship</h3>
+              <p>
+                AMCJ-6 graduates are recognised at the internship certificate award ceremony, joining a growing
+                alumni network serving in Bangladesh and abroad.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div data-reveal style="--d:100ms">
+          <figure class="infra-media" style="aspect-ratio:4/3.2;margin-bottom:14px">
+            <Image src={images.auditorium} alt="The 450-seat AMCJ auditorium during a lecture" loading="lazy" decoding="async" />
+            <figcaption class="infra-media-caption">The 450-seat auditorium hosts academic sessions, seminars and ceremonies.</figcaption>
+          </figure>
+          <div class="card card-glass">
+            <span class="eyebrow">Motto</span>
+            <h3 style="font-size:26px;margin-top:6px">“Towards Excellence”</h3>
+            <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.72">
+              Excellence at AMCJ is practical: rigorous academics, ethical clinical practice, disciplined campus
+              life and a commitment to the communities of south-western Bangladesh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="section section-alt" id="mission-vision">
+    <div class="container">
+      <SectionHeading
+        eyebrow="What guides AMCJ"
+        title="Mission & vision"
+        desc="Two commitments shape every academic decision, ward rotation and campus policy at Army Medical College Jashore."
+      />
+      <div class="mv-grid">
+        <article class="mv-card mission" data-reveal>
+          <span class="icon-tile"><Icon name="heart" size={22} /></span>
+          <span class="eyebrow">Our mission</span>
+          <h3>Compassionate &amp; competent physicians</h3>
+          <p>
+            To produce ethically grounded, clinically proficient medical graduates through outcome-based MBBS
+            instruction, early bedside exposure and disciplined cantonment mentorship.
+          </p>
+          <p>
+            We strive to impart academic excellence, nurture high moral and professional standards, and sustain a
+            practical learning environment aligned with the needs of society.
+          </p>
+          <div class="value-list">
+            <span class="value-pill"><Icon name="check" size={13} /> Academic excellence</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Ethical practice</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Practical learning</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Service to society</span>
+          </div>
+        </article>
+
+        <article class="mv-card vision" data-reveal style="--d:100ms">
+          <span class="icon-tile ink"><Icon name="sparkles" size={22} /></span>
+          <span class="eyebrow">Our vision</span>
+          <h3>A centre of excellence in medical education</h3>
+          <p>
+            To stand as a nationally and internationally recognised centre for medical education, biomedical
+            research and tertiary healthcare in south-western Bangladesh.
+          </p>
+          <p>
+            We work towards an environment that is conducive to quality learning, where faculty and students
+            pursue knowledge with curiosity, integrity and a shared sense of duty.
+          </p>
+          <div class="value-list">
+            <span class="value-pill"><Icon name="check" size={13} /> Quality learning</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Research integrity</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Tertiary care</span>
+            <span class="value-pill"><Icon name="check" size={13} /> Global recognition</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AT A GLANCE -->
+  <section class="section" id="at-a-glance">
+    <div class="container">
+      <SectionHeading
+        eyebrow="AMCJ at a glance"
+        title="Key institutional facts"
+        desc="Essential facts for prospective students, parents and international applicants."
+      />
+      <dl class="fact-grid" data-reveal>
+        {
+          facts.map(([label, value]) => (
+            <div class="fact">
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="panel-note" style="margin-top:14px">
+        Compiled from AMCJ public pages and the approved design brief. Seat numbers, recognition status and
+        hospital services should be confirmed with the admission office for the current session.
+      </p>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section class="section section-alt" id="governance">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Institutional governance"
+        title="Trustees, councils &amp; staff"
+        desc="AMCJ is governed through the Army Welfare Trust, a Governing Body, the college administration and the Academic Council."
+      />
+
+      <div class="card card-glass" data-tabs="governance" data-reveal>
+        <div class="tab-bar" role="tablist" aria-label="Governance bodies">
+          <button class="tab-btn" type="button" role="tab" data-tab="trustees" aria-selected="true">Board of Trustees</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="governing" aria-selected="false">Governing Body</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="administration" aria-selected="false">Administration</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="council" aria-selected="false">Academic Council</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="offices" aria-selected="false">Officers &amp; Staff</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" data-tab-panel="trustees">
+            <h3 style="font-size:19px;margin-bottom:4px">Board of Trustees</h3>
+            <p class="panel-note" style="margin:0 0 12px">The Board provides strategic oversight of the trust’s medical education and healthcare mission.</p>
+            <div class="person-list">
+              {governance.trustees.map((person) => (
+                <div class="person-row"><span class="name">{person.name}</span><span class="role">{person.role}</span></div>
+              ))}
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" data-tab-panel="governing" hidden>
+            <h3 style="font-size:19px;margin-bottom:4px">Governing Body</h3>
+            <p class="panel-note" style="margin:0 0 12px">The Governing Body coordinates academic, administrative and hospital affairs across the institution.</p>
+            <div class="person-list">
+              {governance.governing.map((person) => (
+                <div class="person-row"><span class="name">{person.name}</span><span class="role">{person.role}</span></div>
+              ))}
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" data-tab-panel="administration" hidden>
+            <h3 style="font-size:19px;margin-bottom:12px">College administration</h3>
+            <div class="grid grid-3" style="margin-bottom:14px">
+              {leaders.map((leader) => (
+                <div class="card card-glass" style="padding:18px;border-radius:16px">
+                  <span class="tag tag-academic">{leader.role}</span>
+                  <h4 style="font-size:16px;margin-top:10px">{leader.name}</h4>
+                  <p class="panel-note" style="margin-top:4px">{leader.creds}<br />{leader.sub}</p>
+                </div>
+              ))}
+            </div>
+            <p class="panel-note" style="margin:0 0 10px">
+              The Chairman, Chief Executive Officer and Principal lead the college administration with the support
+              of the academic and hospital offices listed under “Officers &amp; Staff”.
+            </p>
+            <a class="text-link" href="/hospital/#leadership">Read full leadership messages <Icon name="arrow-right" size={15} /></a>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" data-tab-panel="council" hidden>
+            <h3 style="font-size:19px;margin-bottom:4px">Academic Council</h3>
+            <p class="panel-note" style="margin:0 0 12px">Chaired by the Principal, the Academic Council oversees curriculum delivery, assessment and academic standards.</p>
+            <div class="person-list">
+              {governance.council.map((person) => (
+                <div class="person-row"><span class="name">{person.name}</span><span class="role">{person.role}</span></div>
+              ))}
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" data-tab-panel="offices" hidden>
+            <h3 style="font-size:19px;margin-bottom:4px">Officers &amp; staff</h3>
+            <p class="panel-note" style="margin:0 0 12px">Administrative cells and support offices that keep the academic and hospital functions running day to day.</p>
+            <div class="person-list">
+              {governance.offices.map((office) => (
+                <div class="person-row"><span class="name">{office.name}</span><span class="role role-wide">{office.role}</span></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="panel-note" style="margin-top:14px">
+        Governance composition is reproduced from AMCJ public information. Office holders are updated from time to
+        time; confirm current appointments with the administration.
+      </p>
+    </div>
+  </section>
+
+  <!-- INFRASTRUCTURE -->
+  <section class="section" id="infrastructure">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Campus infrastructure"
+        title="A compact cantonment campus built for learning"
+        desc="Academic blocks, a 500-bedded hospital complex, separate hostels, laboratories and green spaces share a dedicated 10.5-acre parcel."
+      />
+
+      <div class="infra-grid">
+        <article class="infra-card" data-reveal>
+          <span class="icon-tile"><Icon name="map-pin" size={21} /></span>
+          <h3>Land information</h3>
+          <p>
+            The college occupies a dedicated 10.5-acre cantonment campus parcel housing the Academic Block, the
+            500-bedded hospital complex, separate student hostels and green sports grounds.
+          </p>
+          <ul class="check-list">
+            <li><Icon name="check" size={15} /> Jashore Cantonment, Jashore 7403</li>
+            <li><Icon name="check" size={15} /> Academic, residential and hospital zones on one campus</li>
+            <li><Icon name="check" size={15} /> Secure cantonment setting with 24/7 power</li>
+          </ul>
+        </article>
+
+        <article class="infra-card" data-reveal style="--d:70ms">
+          <span class="icon-tile brass"><Icon name="building" size={21} /></span>
+          <h3>Academic blocks, auditorium &amp; labs</h3>
+          <p>
+            Multimedia lecture galleries, a 450-seat auditorium, digital dissection and clinical skill labs, and a
+            central library support every phase of the MBBS programme.
+          </p>
+          <ul class="check-list">
+            <li><Icon name="check" size={15} /> 450-seat auditorium for seminars and ceremonies</li>
+            <li><Icon name="check" size={15} /> Digital anatomy and clinical skills laboratories</li>
+            <li><Icon name="check" size={15} /> Central library with quiet reading halls</li>
+          </ul>
+        </article>
+
+        <figure class="infra-media" data-reveal style="--d:140ms">
+          <Image src={images.auditorium} alt="Lecture in progress inside the 450-seat AMCJ auditorium" loading="lazy" decoding="async" />
+          <figcaption class="infra-media-caption">Large-group teaching and scientific seminars in the 450-seat auditorium.</figcaption>
+        </figure>
+
+        <figure class="infra-media" data-reveal style="--d:210ms">
+          <Image src={images['anatomy-lab']} alt="Digital anatomy laboratory with students at dissection tables" loading="lazy" decoding="async" />
+          <figcaption class="infra-media-caption">Digital dissection tables and small-group practicals in the anatomy and skills labs.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Contact desk"
+        title="Reach AMCJ administration"
+        desc="Questions about admissions, academics, the hospital or campus visits? Start with the official contact points below."
+      />
+
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal>
+          <div class="contact-item">
+            <span class="icon-tile"><Icon name="map-pin" size={18} /></span>
+            <div>
+              <strong>Address</strong>
+              <span>{site.address}</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-tile"><Icon name="phone" size={18} /></span>
+            <div>
+              <strong>Phone</strong>
+              {site.phones.map((phone) => (
+                <a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>
+              ))}
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-tile"><Icon name="mail" size={18} /></span>
+            <div>
+              <strong>Email</strong>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.intlEmail}`}>{site.intlEmail} · Foreign Student Desk</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-tile brass"><Icon name="clock" size={18} /></span>
+            <div>
+              <strong>Office hours</strong>
+              <span>{site.hours}</span>
+            </div>
+          </div>
+
+          <div class="map-card" aria-label="Illustrative map showing AMCJ in Jashore Cantonment">
+            <svg viewBox="0 0 520 230" role="img" aria-label="Stylised map of Jashore Cantonment and the AMCJ campus">
+              <defs>
+                <pattern id="mapGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="520" height="230" fill="url(#mapGrid)" />
+              <path d="M-20 170 C90 140 150 165 230 132 S390 110 550 70" fill="none" stroke="var(--primary)" stroke-opacity=".28" stroke-width="10" stroke-linecap="round" />
+              <path d="M90 -20 C120 60 160 95 185 250" fill="none" stroke="var(--brass)" stroke-opacity=".36" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" />
+              <path d="M310 -10 C300 70 335 140 300 250" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="4" />
+              <rect x="206" y="62" width="138" height="82" rx="16" fill="var(--primary)" fill-opacity=".1" stroke="var(--primary)" stroke-opacity=".42" stroke-width="1.5" />
+              <circle cx="275" cy="100" r="24" fill="var(--primary)" fill-opacity=".16" />
+              <path d="M275 78c-8 0-14 6-14 14 0 11 14 25 14 25s14-14 14-25c0-8-6-14-14-14Z" fill="var(--primary)" />
+              <circle cx="275" cy="92" r="5" fill="var(--surface)" />
+              <text x="275" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.4" fill="var(--brass)">AMCJ · JASHORE CANTONMENT</text>
+              <text x="34" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor" opacity=".45">JASHORE · 7403</text>
+            </svg>
+            <div class="map-pin-label">
+              <div>
+                <strong>Jashore Cantonment</strong>
+                <span>Illustrative location map · not to scale</span>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=Army+Medical+College+Jashore" target="_blank" rel="noopener noreferrer">
+                Open in Maps <Icon name="external-link" size={13} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal style="--d:100ms">
+          <div class="form-shell">
+            <form data-demo-form="contact" novalidate>
+              <div class="form-head">
+                <div>
+                  <h3>Send an inquiry</h3>
+                  <p>Share your question with the relevant office. Fields marked <span style="color:var(--brass)">*</span> are required.</p>
+                </div>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contact-name">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Rahman" required data-error-required="Please enter your name." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field full">
+                  <label for="contact-subject">Who should receive this? <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select class="select" id="contact-subject" name="subject" required>
+                      <option value="">Select an office or topic</option>
+                      <option>General inquiry</option>
+                      <option>Admissions &amp; Foreign Student Desk</option>
+                      <option>Academic Section</option>
+                      <option>Hospital administration</option>
+                      <option>Alumni &amp; careers</option>
+                      <option>Other</option>
+                    </select>
+                    <Icon name="chevron-down" size={16} />
+                  </div>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field full">
+                  <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="contact-message" name="message" rows="5" minlength="10" placeholder="Tell us what you would like to know…" required data-error-required="Please write a short message (at least 10 characters)."></textarea>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="form-note">
+                <Icon name="info" size={15} />
+                <span>
+                  <strong>Demonstration form.</strong> Validation and draft autosave run entirely in your browser.
+                  Nothing is transmitted to AMCJ or any third party. For an official reply, email
+                  <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.
+                </span>
+              </div>
+
+              <div class="form-actions">
+                <span class="draft-status" data-draft-status="contact"></span>
+                <button class="btn btn-primary" type="submit">
+                  Send inquiry <Icon name="send" size={16} />
+                </button>
+              </div>
+            </form>
+
+            <div class="form-success" data-form-success="contact" hidden>
+              <span class="icon-tile"><Icon name="check" size={22} /></span>
+              <h3>Inquiry recorded, <span data-success-name="contact">friend</span>.</h3>
+              <p>
+                Your demonstration inquiry has been saved locally in this browser. No data was sent to AMCJ.
+                Reference: <strong class="receipt-ref" data-success-ref="contact"></strong>
+              </p>
+              <p>
+                For an official response, please email <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+                or call {site.phones[0]} during office hours.
+              </p>
+              <div class="form-success-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-form-reset="contact">Send another inquiry</button>
+                <a class="btn btn-ghost btn-sm" href="/notices/#apply">Apply online instead</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

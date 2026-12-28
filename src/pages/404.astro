@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for could not be found on the AMCJ portal. Search the site or browse the all-pages directory.">
+  <section class="error-page">
+    <div class="container">
+      <div class="error-panel">
+        <div class="error-code" aria-hidden="true">404</div>
+        <span class="eyebrow" style="justify-content:center">Page not found</span>
+        <h1>This page has stepped away from the ward round.</h1>
+        <p>
+          The link may be outdated, or the page may have moved. Search the portal, jump back to the home page, or
+          browse every section in the all-pages directory.
+        </p>
+        <div class="error-actions">
+          <a class="btn btn-primary" href="/"><Icon name="arrow-left" size={16} /> Back to home</a>
+          <button class="btn btn-ghost" type="button" data-open-search><Icon name="search" size={16} /> Search the portal</button>
+          <a class="btn btn-ghost" href="/directory/">All pages directory</a>
+        </div>
+        <div class="hero-anchor-nav" style="justify-content:center;border-top:0;padding-top:18px;margin-top:18px">
+          <a href="/notices/"><Icon name="file-text" size={13} /> Notices</a>
+          <a href="/academics/"><Icon name="book-open" size={13} /> Academics</a>
+          <a href="/hospital/"><Icon name="hospital" size={13} /> Hospital</a>
+          <a href="/student-life/"><Icon name="graduation-cap" size={13} /> Student Life</a>
+          <a href="/about/"><Icon name="building" size={13} /> About</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

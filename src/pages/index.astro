@@ -1,0 +1,366 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { events, leaders, notices } from '../data/site';
+
+const homeNotices = notices.slice(0, 5);
+const homeEvents = events.slice(0, 3);
+
+const syllabusPhases = [
+  {
+    id: 'phase-1',
+    label: 'Phase I',
+    icon: 'flask',
+    title: 'Phase I — Pre-Clinical Sciences (1.5 Years)',
+    desc: 'Core foundation in human structure, organ function, and cellular metabolism with cadaveric dissection and digital anatomy media.',
+    courses: [
+      { name: 'Anatomy', sub: 'Course Curriculum & Manual' },
+      { name: 'Physiology', sub: 'Lab & Practical Guide' },
+      { name: 'Biochemistry', sub: 'Clinical Diagnostics' },
+    ],
+  },
+  {
+    id: 'phase-2',
+    label: 'Phase II',
+    icon: 'pill',
+    title: 'Phase II — Pharmacology & Forensic Medicine (1 Year)',
+    desc: 'Rational therapeutics, toxicology, medical ethics, and medico-legal case modules.',
+    courses: [
+      { name: 'Pharmacology', sub: 'Therapeutics & Operational Manual' },
+      { name: 'Forensic Medicine', sub: 'Code of Medical Ethics' },
+    ],
+  },
+  {
+    id: 'phase-3',
+    label: 'Phase III',
+    icon: 'microscope',
+    title: 'Phase III — Pathology, Microbiology & Community Medicine (1 Year)',
+    desc: 'Disease mechanisms, antimicrobial stewardship, and field epidemiology rotations.',
+    courses: [
+      { name: 'Pathology', sub: 'Histopathology Atlas' },
+      { name: 'Microbiology', sub: 'AMR & Immunology' },
+      { name: 'Community Medicine', sub: 'Public Health Fieldwork' },
+    ],
+  },
+  {
+    id: 'phase-4',
+    label: 'Phase IV',
+    icon: 'stethoscope',
+    title: 'Phase IV — Medicine, Surgery & Gynae-Obs (1.5 Years)',
+    desc: 'Full clinical clerkships across Internal Medicine, General & Orthopedic Surgery, Paediatrics, and Obstetrics.',
+    courses: [
+      { name: 'Medicine & Allied', sub: 'Internal Med, Psychiatry, Derm' },
+      { name: 'Surgery & Allied', sub: 'General, Ortho, Ophthal, ENT' },
+      { name: 'Gynae & Obstetrics', sub: 'Clinical Ward Manual' },
+    ],
+  },
+];
+
+const glance = [
+  { label: 'ESTABLISHED', value: '10 Jan 2015', note: 'Owned by Army Welfare Trust (AWT)' },
+  { label: 'AFFILIATION', value: 'BUP & BMDC', note: 'Recognized by Canadian & ECFMG' },
+  { label: 'CLINICAL TRAINING', value: '500-Bedded', note: 'Army Medical College Hospital Jashore' },
+  { label: 'INTERNATIONAL', value: 'DGME Verified', note: 'Dedicated Foreign Student Desk' },
+];
+
+const departments = [
+  'Anatomy', 'Physiology', 'Biochemistry', 'Pathology', 'Microbiology',
+  'Medicine & Allied', 'Surgery & Allied', 'Gynae & Obstetrics',
+];
+
+const leaderRole = (id: string, role: string) => (id === 'leader-chairman' ? `${role} • GOC, 55 INF DIV` : role.toUpperCase());
+---
+
+<BaseLayout description="Army Medical College Jashore (AMCJ) — Towards Excellence. Explore the MBBS curriculum, admission notices, Foreign Student Desk, 500-bedded teaching hospital, leadership and campus events.">
+  <!-- HERO: cinematic campus tile with fluid motion -->
+  <section class="home-hero">
+    <div class="container">
+      <div class="hero-tile" data-home-hero>
+        <Image
+          id="hero-video-still"
+          class="hero-bg fluid-video-motion"
+          src={images['hero-campus']}
+          alt="Army Medical College Jashore campus courtyard with medical students"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <canvas id="fluid-canvas" class="hero-fluid-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-top">
+          <span class="hero-motto" role="status">Motto: Towards Excellence</span>
+          <div class="hero-top-right">
+            <span id="reel-status-text" class="reel-status mono">CAMPUS REEL • FLUID MOTION ON</span>
+            <button id="toggle-reel-btn" class="reel-toggle" type="button" aria-label="Pause background campus video motion" aria-pressed="false">
+              <Icon name="pause" size={19} class="icon-pause" />
+              <Icon name="play" size={17} class="icon-play" />
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-editorial">
+          <h1>Towards Excellence in Medical Education &amp; Clinical Care</h1>
+          <p>
+            Army Medical College Jashore (AMCJ) — supervised by Army Welfare Trust of Bangladesh Army and
+            affiliated with BUP &amp; BMDC.
+          </p>
+          <div class="hero-actions">
+            <a href="#syllabus" class="btn btn-hero-light">
+              <Icon name="book-open" size={18} /> Explore MBBS Syllabus
+            </a>
+            <a href="#notices" class="btn btn-hero-glass">View Admission Notices</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AT A GLANCE STRIP -->
+  <section id="about" class="home-section home-about">
+    <div class="container">
+      <div class="about-strip">
+        {
+          glance.map((item, i) => (
+            <div class="about-card glass-card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="about-label mono">{item.label}</span>
+              <strong class="about-value">{item.value}</strong>
+              <span class="about-note">{item.note}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MBBS SYLLABUS & MEDICAL MEDIA HUB -->
+  <section id="syllabus" class="home-section">
+    <div class="container">
+      <div class="home-section-head" data-reveal>
+        <div>
+          <h2>MBBS Syllabus &amp; Medical Media Overview</h2>
+          <p>Open curriculum roadmap, operational manuals, and digital medical media for students across Bangladesh.</p>
+        </div>
+        <a href="/academics/#e-library" class="home-text-link">
+          Open E-Library &amp; BUP Question Bank <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+
+      <div class="syllabus-grid">
+        <div class="syllabus-main" data-phase-switch="home" data-reveal>
+          <div class="sy-tabs" role="tablist" aria-label="MBBS Curriculum Phases">
+            {
+              syllabusPhases.map((phase, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`home-tab-${phase.id}`}
+                  class:list={['sy-tab', { 'is-active': i === 0 }]}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-controls={`home-panel-${phase.id}`}
+                  tabindex={i === 0 ? '0' : '-1'}
+                  data-phase-tab={phase.id}
+                >
+                  <Icon name={phase.icon} size={18} /> {phase.label}
+                </button>
+              ))
+            }
+          </div>
+
+          {
+            syllabusPhases.map((phase, i) => (
+              <div
+                class:list={['sy-panel glass-card', { 'is-active': i === 0 }]}
+                id={`home-panel-${phase.id}`}
+                role="tabpanel"
+                aria-labelledby={`home-tab-${phase.id}`}
+                tabindex="0"
+                data-phase-panel={phase.id}
+                hidden={i !== 0}
+              >
+                <div class="sy-panel-copy">
+                  <div class="sy-panel-head">
+                    <h3>{phase.title}</h3>
+                    <span class="mono sy-mono">BMDC 2026–2031 ROADMAP</span>
+                  </div>
+                  <p>{phase.desc}</p>
+                </div>
+                <div class:list={['sy-course-grid', { 'cols-2': phase.courses.length === 2 }]}>
+                  {
+                    phase.courses.map((course) => (
+                      <a class="sy-course" href={`/academics/?phase=${phase.id}#curriculum`}>
+                        <strong>{course.name}</strong>
+                        <span>{course.sub}</span>
+                      </a>
+                    ))
+                  }
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <a class="media-card glass-card" href="/media/#video-gallery" data-reveal style="--d:100ms">
+          <Image class="media-card-img" src={images['anatomy-lab']} alt="AMCJ Digital Anatomy and Medical Media Lab" loading="lazy" decoding="async" />
+          <div class="media-card-body">
+            <span class="mono media-card-label">MEDICAL MEDIA &amp; JAMCJ</span>
+            <h3>Digital Lab &amp; E-Library</h3>
+            <p>Access JAMCJ journal issues, BUP question bank, and clinical video lectures.</p>
+          </div>
+          <div class="media-card-foot">
+            <span>Browse Medical Media</span>
+            <Icon name="arrow-up-right" size={18} />
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICE BOARD & ADMISSIONS -->
+  <section id="notices" class="home-section">
+    <div class="container">
+      <div class="home-split">
+        <div class="home-notice-panel glass-card" data-reveal>
+          <div class="home-notice-head">
+            <div class="home-notice-title-row">
+              <h2>Notice Board</h2>
+              <span class="notice-count-badge mono" role="status"><span data-home-notice-count>{homeNotices.length}</span></span>
+            </div>
+            <a href="/notices/" class="home-inline-link">View All Notice</a>
+          </div>
+
+          <div class="home-notice-filters" role="group" aria-label="Notice categories">
+            <button type="button" class="notice-pill is-active" data-home-notice-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="notice-pill" data-home-notice-filter="admission" aria-pressed="false">Admission</button>
+            <button type="button" class="notice-pill" data-home-notice-filter="academic" aria-pressed="false">Academic</button>
+            <button type="button" class="notice-pill" data-home-notice-filter="recruitment" aria-pressed="false">Recruitment</button>
+          </div>
+
+          <ul class="home-notice-list">
+            {
+              homeNotices.map((notice) => (
+                <li class="home-notice-item" data-home-notice-item data-cat={notice.category.toLowerCase()}>
+                  <a class="home-notice-link" href={`/notices/?notice=${notice.id}`}>
+                    <span class="home-notice-tag">{notice.category}</span>
+                    <span class="home-notice-name">{notice.title}</span>
+                    <span class="home-notice-date mono">{notice.dateLabel}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <aside id="admissions" class="admissions-card" data-reveal style="--d:90ms">
+          <div>
+            <div class="admissions-kicker">
+              <span class="admissions-dot" aria-hidden="true"></span>
+              <span class="mono">ADMISSIONS &amp; FOREIGN DESK</span>
+            </div>
+            <h2>Verified by DGME for International MBBS Applicants</h2>
+            <p>
+              Apply directly or via the Foreign Student Desk. Includes Canadian &amp; ECFMG approval, fee
+              schedule, and hostel accommodation.
+            </p>
+          </div>
+          <div class="admissions-actions">
+            <a href="/notices/#apply" class="btn btn-light">Apply Online</a>
+            <a href="/notices/#prospectus" class="btn btn-outline-light">Download Prospectus</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership" class="home-section">
+    <div class="container">
+      <div class="home-section-head" data-reveal>
+        <h2>College Leadership</h2>
+        <span class="mono home-mono-note">ADMINISTRATION &amp; ACADEMIC COUNCIL</span>
+      </div>
+
+      <div class="home-leader-grid">
+        {
+          leaders.map((leader, i) => (
+            <article class="home-leader-card glass-card" data-reveal style={`--d:${i * 80}ms`}>
+              <div class="home-leader-top">
+                <Image class="leader-avatar" src={images[leader.image as keyof typeof images]} alt={`${leader.name}, ${leader.role} AMCJ`} loading="lazy" decoding="async" />
+                <header>
+                  <span class="mono leader-mono">{leaderRole(leader.id, leader.role)}</span>
+                  <h3>{leader.name}</h3>
+                  <p>{leader.creds}{leader.id === 'leader-chairman' ? ' • Area Comd. Jashore Area' : leader.id === 'leader-ceo' ? ' • Chief Executive Officer' : ' • Principal, AMCJ'}</p>
+                </header>
+              </div>
+              <p class="home-leader-quote">“{leader.quote}”</p>
+              <footer class="home-leader-foot">
+                <a class="home-inline-link" href={`/hospital/#${leader.id}`}>
+                  Read Message <Icon name="arrow-right" size={17} />
+                </a>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSPITAL & DEPARTMENTS -->
+  <section id="hospital" class="home-section">
+    <div class="container">
+      <div class="hospital-band glass-card" data-reveal>
+        <div class="hospital-band-copy">
+          <span class="mono home-mono-note">TEACHING HOSPITAL &amp; DEPARTMENTS</span>
+          <h2>500-Bedded Army Medical College Hospital Jashore</h2>
+          <p>
+            Foundation stone inaugurated by the Chief of Army Staff, expanding bedside clinical training across
+            11 core academic and clinical departments.
+          </p>
+          <div class="dept-pills">
+            {departments.map((dept) => <a href="/hospital/#departments" class="dept-pill">{dept}</a>)}
+          </div>
+          <a href="/hospital/" class="home-text-link">Explore the teaching hospital <Icon name="arrow-right" size={18} /></a>
+        </div>
+        <div class="hospital-band-media">
+          <Image src={images['hospital-campus']} alt="500-Bedded Army Medical College Hospital Jashore" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS & CURRENT EVENTS -->
+  <section id="events" class="home-section home-section-last">
+    <div class="container">
+      <div class="home-section-head" data-reveal>
+        <h2>News &amp; Current Events</h2>
+        <a href="/hospital/#events" class="home-inline-link">All AMCJ Events</a>
+      </div>
+
+      <div class="home-events-grid">
+        {
+          homeEvents.map((item, i) => (
+            <a class="home-event-card glass-card" href="/hospital/#events" data-reveal style={`--d:${i * 80}ms`}>
+              {i === 0 && (
+                <div class="home-event-media">
+                  <Image src={images['auditorium']} alt="World AMR Awareness Week 2026 seminar at AMCJ" loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="home-event-body">
+                <span class="mono home-event-date">{item.dateLabel} • {item.category.toUpperCase()}</span>
+                <h3>{item.title}</h3>
+                <p>{item.excerpt}</p>
+              </div>
+              {i > 0 && (
+                <footer class="home-event-foot mono">
+                  {i === 1 ? 'ALUMNI & ACADEMIC COUNCIL' : 'AREA HQ JASHORE'}
+                </footer>
+              )}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

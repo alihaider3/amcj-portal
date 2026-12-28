@@ -1,0 +1,573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { notices, site } from '../data/site';
+
+const noticesJson = JSON.stringify(notices).replace(/</g, '\\u003c');
+const tagClass = (category: string) =>
+  category === 'Admission' ? 'tag-admission' : category === 'Recruitment' ? 'tag-recruitment' : 'tag-academic';
+---
+
+<BaseLayout
+  title="Notices & Foreign Student Desk"
+  description="Read official AMCJ circulars — merit lists, academic roadmaps, recruitment and DGME foreign student guidance. View the prospectus and fee overview and submit a preliminary MBBS application inquiry."
+>
+  <PageHero
+    eyebrow="Official circulars · DGME admissions"
+    titleHtml="Notice board &amp; <span class='grad'>Foreign Student Desk</span>"
+    current="Notices"
+    lead="Official admission merit lists, academic calendars, recruitment circulars and the preliminary MBBS application desk for national and international applicants."
+  >
+    <a class="btn btn-primary" slot="actions" href="#prospectus">Prospectus &amp; fees <Icon name="wallet" size={16} /></a>
+    <a class="btn btn-ghost" slot="actions" href="#apply">Apply online <Icon name="arrow-down" size={16} /></a>
+
+    <span class="hero-chip" slot="meta"><Icon name="file-text" size={14} /> {notices.length} circulars archived</span>
+    <span class="hero-chip" slot="meta"><Icon name="shield" size={14} /> DGME foreign quota guidance</span>
+    <span class="hero-chip" slot="meta"><Icon name="info" size={14} /> Demo forms send no data</span>
+
+    <div class="hero-panel" slot="visual">
+      <span class="eyebrow">Foreign Student Desk</span>
+      <h2 style="font-size:clamp(1.35rem,2.2vw,1.75rem);margin-top:8px">Your first step towards MBBS at AMCJ</h2>
+      <p style="margin-top:8px;color:var(--text-2);font-size:13.5px;line-height:1.68">
+        International applicants can apply through DGME equivalence or through the AMCJ Foreign Student Desk.
+      </p>
+      <ul class="check-list" style="margin-top:14px">
+        <li><Icon name="check-circle" size={16} /> SAARC &amp; non-SAARC applicants welcome</li>
+        <li><Icon name="check-circle" size={16} /> WDOMS / ECFMG &amp; Canadian recognition pathways</li>
+        <li><Icon name="check-circle" size={16} /> Indicative USD 42,000 five-year package</li>
+      </ul>
+      <div class="hero-panel-grid" style="margin-top:16px">
+        <div class="hero-panel-stat"><strong>60</strong><span>MBBS seats per session</span></div>
+        <div class="hero-panel-stat"><strong>2</strong><span>ways to apply: DGME or AMCJ desk</span></div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#apply" style="margin-top:16px">Start an inquiry <Icon name="arrow-down" size={15} /></a>
+    </div>
+  </PageHero>
+
+  <!-- NOTICE ARCHIVE -->
+  <section class="section section-top-0" id="notice-board">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Official notice archive"
+        title="Latest circulars &amp; updates"
+        desc="Search, filter and bookmark notices. Open any circular to read the summary, download a text copy or print it."
+      >
+        <span class="chip" slot="action" style="cursor:default"><Icon name="bookmark" size={14} /> Saved in this browser: <strong data-saved-count>0</strong></span>
+      </SectionHeading>
+
+      <div class="notice-toolbar" data-reveal>
+        <div class="search-field">
+          <Icon name="search" size={17} />
+          <input class="input" type="search" placeholder="Search notices by title, code or keyword…" aria-label="Search notices" data-notice-search />
+        </div>
+        <div class="chip-row" data-notice-filters role="group" aria-label="Filter notices by category">
+          <button class="chip" type="button" data-notice-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-notice-filter="Admission" aria-pressed="false">Admission</button>
+          <button class="chip" type="button" data-notice-filter="Academic" aria-pressed="false">Academic</button>
+          <button class="chip" type="button" data-notice-filter="Recruitment" aria-pressed="false">Recruitment</button>
+        </div>
+        <div class="select-wrap">
+          <select class="select" aria-label="Sort notices" data-notice-sort>
+            <option value="newest">Sort: Newest first</option>
+            <option value="oldest">Sort: Oldest first</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+          <Icon name="chevron-down" size={16} />
+        </div>
+        <button class="chip saved-toggle" type="button" data-notice-saved-toggle aria-pressed="false">
+          <Icon name="bookmark" size={14} /> Saved only
+        </button>
+      </div>
+
+      <p class="notice-result-count" aria-live="polite">Showing <span data-notice-count>{notices.length}</span> of {notices.length} circulars</p>
+
+      <div class="notice-grid" data-notice-grid>
+        {
+          notices.map((notice) => (
+            <article
+              class="notice-card"
+              id={notice.id}
+              data-notice-card={notice.id}
+              data-category={notice.category}
+              data-date={notice.date}
+              data-title={notice.title}
+              data-search={`${notice.title} ${notice.excerpt} ${notice.summary} ${notice.code} ${notice.keywords}`}
+            >
+              <div class="notice-card-top">
+                <div class="notice-meta">
+                  <span class:list={['tag', tagClass(notice.category)]}>{notice.category}</span>
+                  <span class="notice-code">{notice.code}</span>
+                </div>
+                <button class="bookmark-btn" type="button" data-bookmark={notice.id} aria-label={`Bookmark: ${notice.title}`} aria-pressed="false">
+                  <Icon name="bookmark" size={16} />
+                </button>
+              </div>
+              <h3>
+                <a href={`/notices/?notice=${notice.id}`} data-open-notice={notice.id}>{notice.title}</a>
+              </h3>
+              <p>{notice.excerpt}</p>
+              <div class="notice-meta">
+                <span class="notice-code" style="display:inline-flex;align-items:center;gap:5px"><Icon name="calendar" size={12} /> {notice.dateLabel}</span>
+              </div>
+              <div class="notice-card-foot">
+                <button class="btn btn-primary btn-sm" type="button" data-open-notice={notice.id}>Read notice <Icon name="arrow-right" size={14} /></button>
+                <a class="text-link" href={`/notices/?notice=${notice.id}`}>
+                  Open full circular <Icon name="arrow-up-right" size={14} />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+
+        <div class="empty-state" data-notice-empty hidden>
+          <span class="icon-tile brass"><Icon name="search" size={20} /></span>
+          <h3>No notices match your filters</h3>
+          <p>Try a different category or search term, or clear the filters to see all circulars.</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-notice-clear>Clear filters</button>
+        </div>
+      </div>
+      <p class="panel-note" style="margin-top:14px">
+        Summaries are provided for orientation. For official PDFs, signed circulars and reporting deadlines, always
+        refer to the AMCJ notice board or <a class="link" href={site.website} target="_blank" rel="noopener noreferrer">amcj.edu.bd</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROSPECTUS & FEES -->
+  <section class="section section-alt" id="prospectus">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Prospectus &amp; fees"
+        title="Plan your MBBS journey"
+        desc="A concise overview of what the prospectus covers, plus indicative fee guidance for international and national applicants."
+      />
+
+      <div class="prospectus-layout">
+        <article class="card card-glass" data-reveal>
+          <span class="eyebrow">Prospectus overview</span>
+          <h3 style="font-size:clamp(1.35rem,2.2vw,1.7rem);margin-top:8px">Everything you need before you apply</h3>
+          <p style="margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.72">
+            Army Medical College Jashore offers a five-year MBBS programme affiliated with Bangladesh University
+            of Professionals (BUP) and recognised by BMDC, with 60 seats per session and a residential campus.
+          </p>
+          <ul class="check-list" style="margin-top:16px">
+            <li><Icon name="check-circle" size={16} /> Programme structure, phases and clinical training</li>
+            <li><Icon name="check-circle" size={16} /> Admission requirements for national and international applicants</li>
+            <li><Icon name="check-circle" size={16} /> Campus, hostels, library, labs and teaching hospital</li>
+            <li><Icon name="check-circle" size={16} /> Recognition pathways: BMDC, BUP and WDOMS / ECFMG listing</li>
+            <li><Icon name="check-circle" size={16} /> Indicative fees and contacts for the Foreign Student Desk</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:20px">
+            <a class="btn btn-primary" href="/downloads/amcj-prospectus-2026.txt" download>
+              <Icon name="download" size={16} /> Download prospectus (.txt)
+            </a>
+            <a class="btn btn-ghost" href="/downloads/amcj-admission-checklist.txt" download>
+              <Icon name="file-check" size={16} /> Admission checklist
+            </a>
+          </div>
+          <div class="fee-note">
+            <Icon name="info" size={14} />
+            <span>Downloadable documents are plain-text summaries generated for this portal demonstration. Confirm the official prospectus with the admission office.</span>
+          </div>
+        </article>
+
+        <div class="fee-stack" data-reveal style="--d:100ms">
+          <article class="fee-card featured">
+            <div class="fee-card-top">
+              <div>
+                <span class="eyebrow">International · SAARC &amp; non-SAARC</span>
+                <h3>Tuition &amp; hostel package</h3>
+              </div>
+              <span class="tag tag-ink">5-year MBBS</span>
+            </div>
+            <div class="fee-amount" style="margin-top:10px">USD 42,000 <small>/ indicative package</small></div>
+            <p>
+              A combined five-year tuition and hostel package for international students applying through DGME
+              equivalence or the AMCJ Foreign Student Desk.
+            </p>
+            <ul class="check-list">
+              <li><Icon name="check" size={15} /> Tuition for the five-year MBBS programme</li>
+              <li><Icon name="check" size={15} /> Hostel accommodation on the cantonment campus</li>
+              <li><Icon name="check" size={15} /> Dining and campus Wi-Fi</li>
+              <li><Icon name="check" size={15} /> Library, laboratory and digital commons access</li>
+            </ul>
+            <div class="fee-note" style="color:var(--on-ink-muted)">
+              <Icon name="info" size={14} />
+              <span>Indicative only. Confirm the current fee schedule, payment terms and inclusions with the Foreign Student Desk before applying.</span>
+            </div>
+          </article>
+
+          <article class="fee-card">
+            <div class="fee-card-top">
+              <div>
+                <span class="eyebrow">National / AWT quota</span>
+                <h3>As per the BUP &amp; DGME fee schedule</h3>
+              </div>
+              <span class="tag tag-open">Domestic</span>
+            </div>
+            <p>
+              National and AWT-quota students follow the government-approved DGME medical admission process and
+              the applicable BUP / BMDC fee schedule for the session.
+            </p>
+            <ul class="check-list">
+              <li><Icon name="check" size={15} /> Admission through the DGME centralized merit process</li>
+              <li><Icon name="check" size={15} /> Document verification and medical fitness clearance</li>
+              <li><Icon name="check" size={15} /> Residential campus with separate male and female hostels</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:14px">
+              <a class="btn btn-ghost btn-sm" href="/notices/?notice=documents-books">Required documents <Icon name="arrow-right" size={14} /></a>
+              <a class="btn btn-ghost btn-sm" href="/student-life/#admission-guide">Admission guide</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS OVERVIEW -->
+  <section class="section" id="admissions">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Admission overview"
+        title="Paths into the MBBS programme"
+        desc="Whether you are applying from Bangladesh or overseas, start by understanding the pathway, the merit lists and the documents you will need."
+      />
+
+      <div class="guide-grid">
+        <article class="guide-card" data-reveal>
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">National pathway</span>
+              <h3 style="margin-top:6px">National &amp; AWT quota</h3>
+            </div>
+            <span class="icon-tile"><Icon name="graduation-cap" size={20} /></span>
+          </div>
+          <p style="color:var(--text-2);font-size:13.5px;line-height:1.7">
+            Bangladeshi applicants apply through the Directorate General of Medical Education (DGME) centralized
+            MBBS admission process. AMCJ participates in the merit-based selection with 60 seats per session.
+          </p>
+          <ul class="check-list" style="margin-top:12px">
+            <li><Icon name="check" size={15} /> SSC and HSC science background with required GPA</li>
+            <li><Icon name="check" size={15} /> DGME merit list and college choice</li>
+            <li><Icon name="check" size={15} /> Document verification, medical fitness and admission formalities</li>
+          </ul>
+          <a class="text-link" href="/student-life/#admission-guide" style="margin-top:14px">See results, documents &amp; books <Icon name="arrow-right" size={15} /></a>
+        </article>
+
+        <article class="guide-card" data-reveal style="--d:70ms">
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">International pathway</span>
+              <h3 style="margin-top:6px">Foreign student quota</h3>
+            </div>
+            <span class="icon-tile brass"><Icon name="globe" size={20} /></span>
+          </div>
+          <p style="color:var(--text-2);font-size:13.5px;line-height:1.7">
+            International applicants may apply directly through DGME equivalence or through the AMCJ Foreign
+            Student Desk. The desk reviews preliminary eligibility and guides you through documentation.
+          </p>
+          <ul class="check-list" style="margin-top:12px">
+            <li><Icon name="check" size={15} /> Equivalent of SSC and HSC (12 years of schooling)</li>
+            <li><Icon name="check" size={15} /> DGME equivalence and authenticated transcripts</li>
+            <li><Icon name="check" size={15} /> English proficiency evidence and passport details</li>
+          </ul>
+          <a class="text-link" href="/student-life/#international-desk" style="margin-top:14px">Explore international desk <Icon name="arrow-right" size={15} /></a>
+        </article>
+
+        <article class="guide-card" data-reveal>
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">Merit lists</span>
+              <h3 style="margin-top:6px">Admission results</h3>
+            </div>
+            <span class="icon-tile"><Icon name="list-checks" size={20} /></span>
+          </div>
+          <div class="merit-list">
+            <a class="merit-row" href="/notices/?notice=merit-3">
+              <div><strong>Third merit list — MBBS 2025–2026</strong><span>17 April 2026</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a class="merit-row" href="/notices/?notice=merit-2">
+              <div><strong>Second merit list — MBBS 2025–2026</strong><span>15 March 2026</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <a class="merit-row" href="/student-life/#admission-guide">
+              <div><strong>Admission guide &amp; checklist</strong><span>Documents, books and essentials</span></div>
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+          </div>
+          <p class="panel-note">Results open the notice summary. Confirm official PDFs and reporting deadlines with the admission office.</p>
+        </article>
+
+        <article class="guide-card" data-reveal style="--d:70ms">
+          <div class="guide-card-head">
+            <div>
+              <span class="eyebrow">After selection</span>
+              <h3 style="margin-top:6px">Next steps &amp; support</h3>
+            </div>
+            <span class="icon-tile brass"><Icon name="heart" size={20} /></span>
+          </div>
+          <p style="color:var(--text-2);font-size:13.5px;line-height:1.7">
+            Once selected, complete document verification and medical fitness clearance, pay fees only through
+            official channels, and join the orientation programme at Jashore Cantonment.
+          </p>
+          <ul class="check-list" style="margin-top:12px">
+            <li><Icon name="check" size={15} /> Keep originals of transcripts, admit card and certificates ready</li>
+            <li><Icon name="check" size={15} /> Arrange six passport-size photographs and medical fitness certificate</li>
+            <li><Icon name="check" size={15} /> Contact the hostel office early for residential arrangements</li>
+          </ul>
+          <a class="text-link" href="#apply" style="margin-top:14px">Start a preliminary inquiry <Icon name="arrow-down" size={15} /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <section class="section section-alt" id="apply">
+    <div class="container">
+      <SectionHeading
+        eyebrow="DGME &amp; Foreign Student Desk"
+        title="Apply online (MBBS)"
+        desc="Submit a preliminary eligibility inquiry to the AMCJ Admissions &amp; Foreign Student Desk. It takes about two minutes and autosaves as you type."
+      />
+
+      <div class="apply-shell">
+        <aside class="apply-aside" data-reveal>
+          <span class="eyebrow">Preliminary inquiry</span>
+          <h3>A clear first step</h3>
+          <p>
+            Tell us who you are and where you studied. We use those details to build a demonstration reference
+            receipt and show you what a real inquiry to the Foreign Student Desk would include.
+          </p>
+          <ul class="check-list">
+            <li><Icon name="check-circle" size={16} /> No fee is collected on this portal</li>
+            <li><Icon name="check-circle" size={16} /> Preliminary review only — not an offer of admission</li>
+            <li><Icon name="check-circle" size={16} /> Final admission is subject to DGME, BUP and BMDC approval</li>
+            <li><Icon name="check-circle" size={16} /> Draft answers autosave in this browser</li>
+          </ul>
+          <div class="aside-contact">
+            <span>Questions before applying?</span><br />
+            <a href={`mailto:${site.intlEmail}`}><Icon name="mail" size={13} /> {site.intlEmail}</a><br />
+            <a href={`tel:${site.phones[0].replace(/[^+\d]/g, '')}`}><Icon name="phone" size={13} /> {site.phones[0]}</a>
+          </div>
+        </aside>
+
+        <div class="apply-card" data-reveal style="--d:80ms">
+          <div class="apply-progress" aria-hidden="true"><span></span></div>
+
+          <div class="stepper" role="group" aria-label="Application progress">
+            <div class="step is-active" data-step="1" data-app-indicator="1" aria-current="step">
+              <span class="step-dot"><span>1</span></span>
+              <span class="step-label">Applicant details</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step" data-step="2" data-app-indicator="2">
+              <span class="step-dot"><span>2</span></span>
+              <span class="step-label">Academic background</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <div class="step" data-step="3" data-app-indicator="3">
+              <span class="step-dot"><span>3</span></span>
+              <span class="step-label">Review &amp; submit</span>
+            </div>
+          </div>
+
+          <div class="form-actions" style="margin-top:0;margin-bottom:14px;justify-content:flex-end;min-height:20px">
+            <span class="draft-status" data-draft-status="application"></span>
+          </div>
+
+          <form data-application-form novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="app-website">Leave this field empty</label>
+              <input id="app-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="form-step" data-form-step="1">
+              <div class="step-heading">
+                <h3>Applicant details</h3>
+                <p>Tell us how to address you and which pathway you are considering. All fields are required unless marked optional.</p>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="app-full-name">Applicant full name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-full-name" name="fullName" type="text" autocomplete="name" placeholder="As shown on your passport" required data-error-required="Please enter the applicant’s full name." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-phone" name="phone" type="tel" autocomplete="tel" placeholder="+880 1XXX-XXXXXX" minlength="7" required data-error-required="Please enter a phone or WhatsApp number." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-nationality">Nationality <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-nationality" name="nationality" type="text" autocomplete="country-name" placeholder="e.g. Nepal, Nigeria, Bangladesh" required data-error-required="Please enter your nationality." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-quota">Nationality / quota <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select class="select" id="app-quota" name="quota" required>
+                      <option value="">Select a quota</option>
+                      <option>SAARC / International (DGME)</option>
+                      <option>Non-SAARC International</option>
+                      <option>National / AWT Quota</option>
+                    </select>
+                    <Icon name="chevron-down" size={16} />
+                  </div>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field full">
+                  <label for="app-session">Intended admission session <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select class="select" id="app-session" name="session" required>
+                      <option value="">Select a session</option>
+                      <option>2026–2027 session</option>
+                      <option>2027–2028 session</option>
+                      <option>Not sure yet — please guide me</option>
+                    </select>
+                    <Icon name="chevron-down" size={16} />
+                  </div>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="form-actions">
+                <span class="panel-note" style="margin-top:0">Step 1 of 3 · about 40 seconds</span>
+                <button class="btn btn-primary" type="button" data-app-next>
+                  Continue to academics <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="form-step" data-form-step="2" hidden>
+              <div class="step-heading">
+                <h3>Academic background</h3>
+                <p>Share your school-leaving results. Use the grading scale from your own board or equivalence body.</p>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="app-ssc-gpa">SSC / O-Level / equivalent GPA <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-ssc-gpa" name="sscGpa" type="text" inputmode="decimal" placeholder="e.g. 5.00" required data-error-required="Please enter your SSC / equivalent GPA or grade." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-ssc-year">SSC passing year <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-ssc-year" name="sscYear" type="number" inputmode="numeric" min="1990" max="2035" step="1" placeholder="e.g. 2022" required data-error-required="Please enter your SSC passing year." data-error-range="Enter a year between 1990 and 2035." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-hsc-gpa">HSC / A-Level / equivalent GPA <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-hsc-gpa" name="hscGpa" type="text" inputmode="decimal" placeholder="e.g. 5.00" required data-error-required="Please enter your HSC / equivalent GPA or grade." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-hsc-year">HSC passing year <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="app-hsc-year" name="hscYear" type="number" inputmode="numeric" min="1990" max="2035" step="1" placeholder="e.g. 2024" required data-error-required="Please enter your HSC passing year." data-error-range="Enter a year between 1990 and 2035." />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-english">English proficiency <span class="req" aria-hidden="true">*</span></label>
+                  <div class="select-wrap">
+                    <select class="select" id="app-english" name="englishTest" required>
+                      <option value="">Select your situation</option>
+                      <option>IELTS</option>
+                      <option>TOEFL</option>
+                      <option>Medium of instruction was English</option>
+                      <option>Not yet taken</option>
+                      <option>Other / equivalent</option>
+                    </select>
+                    <Icon name="chevron-down" size={16} />
+                  </div>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="app-equivalency">Equivalency / DGME reference <span class="optional">optional</span></label>
+                  <input class="input" id="app-equivalency" name="equivalency" type="text" placeholder="Reference no. or equivalence body" />
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="form-note">
+                <Icon name="info" size={15} />
+                <span>If you have not yet obtained DGME equivalence, leave the reference blank. The Foreign Student Desk can guide you on the process.</span>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-ghost" type="button" data-app-prev><Icon name="arrow-left" size={16} /> Back</button>
+                <button class="btn btn-primary" type="button" data-app-next>
+                  Review my inquiry <Icon name="arrow-right" size={16} />
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="form-step" data-form-step="3" hidden>
+              <div class="step-heading">
+                <h3>Review &amp; submit</h3>
+                <p>Check your details below. You can go back to edit any field before submitting this demonstration inquiry.</p>
+              </div>
+              <dl class="summary-box" data-app-summary></dl>
+
+              <div class="field full">
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" required />
+                  <span>
+                    I understand this is a demonstration inquiry. My details stay in this browser, are not
+                    transmitted to AMCJ or any third party, and this inquiry is not an application or an offer
+                    of admission.
+                  </span>
+                </label>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-ghost" type="button" data-app-prev><Icon name="arrow-left" size={16} /> Back</button>
+                <button class="btn btn-primary" type="submit" data-app-submit>
+                  Submit inquiry <Icon name="send" size={16} />
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-success" data-app-success hidden>
+            <span class="icon-tile"><Icon name="check" size={22} /></span>
+            <h3>Inquiry recorded — reference <span class="receipt-ref" data-receipt-ref></span></h3>
+            <p>
+              This demonstration inquiry was saved in your browser only. No data was transmitted to Army Medical
+              College Jashore. Keep the reference below for your records.
+            </p>
+            <div class="receipt">
+              <div class="receipt-row"><span>Reference</span><strong class="receipt-ref" data-receipt-ref></strong></div>
+              <div class="receipt-row"><span>Date (local)</span><strong data-receipt-date></strong></div>
+              <div class="receipt-row"><span>Applicant</span><strong data-receipt-name></strong></div>
+              <div class="receipt-row"><span>Email</span><strong data-receipt-email></strong></div>
+              <div class="receipt-row"><span>Phone / WhatsApp</span><strong data-receipt-phone></strong></div>
+              <div class="receipt-row"><span>Nationality</span><strong data-receipt-nationality></strong></div>
+              <div class="receipt-row"><span>Quota</span><strong data-receipt-quota></strong></div>
+              <div class="receipt-row"><span>Intended session</span><strong data-receipt-session></strong></div>
+              <div class="receipt-row"><span>Academic</span><strong data-receipt-academic></strong></div>
+              <div class="receipt-row"><span>English proficiency</span><strong data-receipt-english></strong></div>
+            </div>
+            <p>
+              In a real application, the next step is to email your transcripts and equivalence documents to the
+              Foreign Student Desk at <a class="link" href={`mailto:${site.intlEmail}`}>{site.intlEmail}</a>.
+            </p>
+            <div class="form-success-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-app-download><Icon name="download" size={15} /> Download receipt (.txt)</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-app-print><Icon name="printer" size={15} /> Print receipt</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-app-new><Icon name="rotate-ccw" size={15} /> Start a new inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="notices-data" set:html={noticesJson} />
+</BaseLayout>

@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AMCJ Portal//Academic Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AMCJ MBBS planning milestones (indicative)
+BEGIN:VEVENT
+UID:amcj-phase1-2027@amcj.edu.bd
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Phase I (1st Professional) — indicative planning window
+DESCRIPTION:Indicative planning window only for the Phase I professional examination. Confirm official dates with the AMCJ Academic Section.
+END:VEVENT
+BEGIN:VEVENT
+UID:amcj-phase2-2028@amcj.edu.bd
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20280601
+DTEND;VALUE=DATE:20280602
+SUMMARY:Phase II (2nd Professional) — indicative planning window
+DESCRIPTION:Indicative planning window only for the Phase II professional examination. Confirm official dates with the AMCJ Academic Section.
+END:VEVENT
+BEGIN:VEVENT
+UID:amcj-phase3-2029@amcj.edu.bd
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20290601
+DTEND;VALUE=DATE:20290602
+SUMMARY:Phase III (3rd Professional) — indicative planning window
+DESCRIPTION:Indicative planning window only for the Phase III professional examination. Confirm official dates with the AMCJ Academic Section.
+END:VEVENT
+BEGIN:VEVENT
+UID:amcj-phase4-2030@amcj.edu.bd
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20301201
+DTEND;VALUE=DATE:20301202
+SUMMARY:Phase IV (Final Professional) — indicative planning window
+DESCRIPTION:Indicative planning window only for the Final Professional examination. Confirm official dates with the AMCJ Academic Section.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 utility layer.
+   Design tokens for the reference theme live in reference.css; the few shared
+   tokens below expose the same palette to Tailwind utilities for future work. */
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-amcj-forest: #003629;
+  --color-amcj-green: #1b4d3e;
+  --color-amcj-brass: #c88a2e;
+  --color-amcj-sage: #9ed1bd;
+  --color-amcj-surface: #f8faf9;
+}

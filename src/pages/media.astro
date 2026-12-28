@@ -1,0 +1,377 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { images } from '../assets/images';
+import { careers, galleries, legal, site, videos } from '../data/site';
+
+const mediaJson = JSON.stringify({ galleries, videos, careers, legal }).replace(/</g, '\\u003c');
+const slug = (value: string) => value.toLowerCase().replace(/\s+/g, '-');
+const galleryFilters = ['All', 'Campus', 'Hospital', 'Labs', 'Events', 'Student Life'];
+const batches = ['AMCJ-1', 'AMCJ-2', 'AMCJ-3', 'AMCJ-4', 'AMCJ-5', 'AMCJ-6'];
+const gallerySpan = (i: number) => (i % 7 === 0 ? ' g-wide' : i % 7 === 4 ? ' g-tall' : '');
+---
+
+<BaseLayout
+  title="Media Gallery, Alumni, Careers & Legal"
+  description="Explore the AMCJ photo and video archive, connect with the AMCJ Alumni Association, browse faculty and hospital openings, and read the portal privacy policy, terms and accessibility statement."
+>
+  <PageHero
+    eyebrow="Campus archive"
+    titleHtml="Media gallery, alumni, <span class='grad'>careers &amp; legal</span>"
+    current="Media"
+    lead="Campus life in pictures and video, a way to reconnect with the AMCJ Alumni Association, current faculty and hospital opportunities, and the commitments behind this portal."
+    image={images['hero-campus']}
+    imageAlt="AMCJ campus courtyard at Jashore Cantonment"
+    imageKicker="Campus archive · Jashore Cantonment"
+    imageCaption="Cultural evenings, seminars, service and sport — life beyond the lecture hall."
+  >
+    <a class="btn btn-primary" slot="actions" href="#photo-gallery">
+      Photo gallery <Icon name="camera" size={16} />
+    </a>
+    <a class="btn btn-ghost" slot="actions" href="#video-gallery">Video reels <Icon name="video" size={16} /></a>
+
+    <span class="hero-chip" slot="meta"><Icon name="camera" size={14} /> {galleries.length} photos</span>
+    <span class="hero-chip" slot="meta"><Icon name="video" size={14} /> {videos.length} local reels</span>
+    <span class="hero-chip" slot="meta"><Icon name="users" size={14} /> AMCJ-1 to AMCJ-6 alumni</span>
+    <span class="hero-chip" slot="meta"><Icon name="award" size={14} /> {careers.length} open roles</span>
+  </PageHero>
+
+  <!-- PHOTO GALLERY -->
+  <section class="section section-top-0" id="photo-gallery">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Photo archive"
+        title="Moments from around AMCJ"
+        desc="Filter the gallery by campus, hospital, labs, events or student life. Select any photo to open the lightbox; use the arrow keys to move through the collection."
+      />
+
+      <div class="notice-toolbar" data-reveal>
+        <div class="chip-row" data-filter-group="gallery" role="group" aria-label="Filter photos by category">
+          {
+            galleryFilters.map((label, i) => (
+              <button class="chip" type="button" data-filter={i === 0 ? 'all' : slug(label)} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+            ))
+          }
+        </div>
+      </div>
+      <p class="notice-result-count" aria-live="polite">Showing <span data-filter-count="gallery">{galleries.length}</span> of <span data-filter-total="gallery">{galleries.length}</span> photos</p>
+
+      <div class="gallery-grid" data-reveal>
+        {
+          galleries.map((item, i) => (
+            <button
+              class:list={['gallery-item', gallerySpan(i)]}
+              type="button"
+              data-gallery-id={item.id}
+              data-filter-item
+              data-group="gallery"
+              data-cats={slug(item.category)}
+              data-search={`${item.title} ${item.category} ${item.caption}`}
+              aria-label={`Open photo in lightbox: ${item.title}`}
+            >
+              <Image src={images[item.image as keyof typeof images]} alt={item.title} loading="lazy" decoding="async" />
+              <span class="gallery-cat">{item.category}</span>
+              <span class="gallery-caption">{item.title}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="empty-state" data-filter-empty="gallery" hidden>
+        <span class="icon-tile"><Icon name="camera" size={20} /></span>
+        <h3>No photos in this category yet</h3>
+        <p>Choose “All” to view the full campus archive.</p>
+      </div>
+      <p class="panel-note">Photography is drawn from AMCJ public pages and the approved design package. Images are illustrative of campus life and facilities.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO GALLERY -->
+  <section class="section section-alt" id="video-gallery">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Video gallery"
+        title="Campus in motion"
+        desc="Short reels assembled from campus and event photography for this portal. Open a reel to play it in the dialog or download the MP4."
+      />
+
+      <div class="video-grid">
+        {
+          videos.map((video, i) => (
+            <article class="video-card" data-video-id={video.id} data-reveal style={`--d:${i * 80}ms`}>
+              <button class="video-poster" type="button" data-open-video={video.id} aria-label={`Play video: ${video.title}`}>
+                <Image src={images[video.poster as keyof typeof images]} alt="" loading="lazy" decoding="async" />
+                <span class="play-circle"><Icon name="play" size={22} /></span>
+                <span class="video-duration">{video.duration}</span>
+              </button>
+              <div class="video-body">
+                <span class="tag tag-academic">{video.tag}</span>
+                <h3>{video.title}</h3>
+                <p>{video.desc}</p>
+                <button class="text-link" type="button" data-open-video={video.id} style="border:0;background:none;padding:6px 0 0;text-align:left">
+                  Play reel <Icon name="play" size={13} />
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="panel-note">Reels are locally hosted MP4 files with no third-party player or tracking scripts.</p>
+    </div>
+  </section>
+
+  <!-- ALUMNI -->
+  <section class="section" id="alumni">
+    <div class="container">
+      <SectionHeading
+        eyebrow="AMCJ Alumni Association"
+        title="Graduates serving nationwide &amp; abroad"
+        desc="Connect with AMCJ batches AMCJ-1 through AMCJ-6 across CMH, BSMMU, government health services and international residencies."
+      />
+
+      <div class="alumni-layout">
+        <div class="alumni-copy" data-reveal>
+          <span class="eyebrow">Batches AMCJ-1 to AMCJ-6</span>
+          <h3>Stay connected to the college that shaped your clinical voice</h3>
+          <p>
+            The AMCJ Alumni Association keeps graduates in touch with their batchmates, faculty and Alma Mater.
+            Share where your career has taken you, mentor current students and join reunion and continuing
+            education activities.
+          </p>
+          <div class="batch-row">
+            {batches.map((batch) => <span class="batch-pill">{batch}</span>)}
+          </div>
+          <div class="alumni-tags">
+            <span><Icon name="hospital" size={13} /> CMH &amp; armed forces medical services</span>
+            <span><Icon name="graduation-cap" size={13} /> BSMMU &amp; postgraduate training</span>
+            <span><Icon name="heart" size={13} /> Government health services</span>
+            <span><Icon name="globe" size={13} /> International residencies</span>
+          </div>
+          <p style="font-size:12px">
+            Registration on this page is a demonstration. Entries stay in your browser and are not sent to the
+            Alumni Association or college office.
+          </p>
+        </div>
+
+        <div class="form-shell" data-reveal style="--d:100ms">
+          <form data-demo-form="alumni" novalidate>
+            <div class="form-head">
+              <div>
+                <h3>Alumni registration</h3>
+                <p>Tell us a little about your batch and current role. Fields marked <span style="color:var(--brass)">*</span> are required.</p>
+              </div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="alumni-website">Leave this field empty</label>
+              <input id="alumni-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="alumni-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="alumni-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Dr Ayesha Rahman" required data-error-required="Please enter your full name." />
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="alumni-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="alumni-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="alumni-batch">AMCJ batch <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select class="select" id="alumni-batch" name="batch" required>
+                    <option value="">Select your batch</option>
+                    <option>AMCJ-1</option>
+                    <option>AMCJ-2</option>
+                    <option>AMCJ-3</option>
+                    <option>AMCJ-4</option>
+                    <option>AMCJ-5</option>
+                    <option>AMCJ-6</option>
+                    <option>Faculty / Staff</option>
+                    <option>Friend of AMCJ</option>
+                  </select>
+                  <Icon name="chevron-down" size={16} />
+                </div>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="alumni-role">Current role / institution <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="alumni-role" name="currentRole" type="text" placeholder="e.g. Medical Officer, CMH Jashore" required data-error-required="Please tell us your current role or institution." />
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="field full">
+                <label for="alumni-country">Country / city <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="alumni-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. Bangladesh — Jashore" required data-error-required="Please enter your country or city." />
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="field full">
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" required />
+                  <span>I understand this is a demonstration form and nothing is transmitted to AMCJ or the Alumni Association. <span class="req" aria-hidden="true">*</span></span>
+                </label>
+                <p class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-note">
+              <Icon name="info" size={15} />
+              <span><strong>Demonstration form.</strong> Validation and draft autosave run in your browser only. For official alumni enquiries, email <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</span>
+            </div>
+
+            <div class="form-actions">
+              <span class="draft-status" data-draft-status="alumni"></span>
+              <button class="btn btn-primary" type="submit">
+                Register alumni <Icon name="user-plus" size={16} />
+              </button>
+            </div>
+          </form>
+
+          <div class="form-success" data-form-success="alumni" hidden>
+            <span class="icon-tile"><Icon name="check" size={22} /></span>
+            <h3>Registration recorded, <span data-success-name="alumni">friend</span>.</h3>
+            <p>
+              Your demonstration alumni registration was saved locally in this browser. No data was sent to AMCJ
+              or the Alumni Association. Reference: <strong class="receipt-ref" data-success-ref="alumni"></strong>
+            </p>
+            <p>For official alumni activities, contact <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+            <div class="form-success-actions">
+              <button class="btn btn-primary btn-sm" type="button" data-form-reset="alumni">Register another alumnus</button>
+              <a class="btn btn-ghost btn-sm" href="/directory/">Explore the directory</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section class="section section-alt" id="careers">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Careers &amp; recruitment"
+        title="Faculty &amp; hospital openings"
+        desc="Current openings advertised through the AMCJ recruitment circular. Expand a role for qualifications, responsibilities and how to apply."
+      >
+        <a class="btn btn-primary btn-sm" slot="action" href="/notices/?notice=recruitment-2026">
+          Read recruitment notice <Icon name="arrow-up-right" size={14} />
+        </a>
+      </SectionHeading>
+
+      <div style="max-width:920px" data-reveal>
+        {
+          careers.map((role, i) => (
+            <details class="accordion career-item" open={i === 0}>
+              <summary>
+                <span class="career-summary-main">
+                  <span class="career-title">{role.title}</span>
+                  <span class="career-meta">
+                    <span class="tag tag-open">{role.status}</span>
+                    <span>{role.dept}</span>
+                    <span>·</span>
+                    <span>{role.type}</span>
+                    <span>·</span>
+                    <span>{role.location}</span>
+                  </span>
+                </span>
+                <span class="acc-icon"><Icon name="plus" size={16} /></span>
+              </summary>
+              <div class="accordion-body">
+                <div class="career-block">
+                  <h4>Qualification &amp; eligibility</h4>
+                  <p>{role.qualification}</p>
+                </div>
+                <div class="career-block">
+                  <h4>Key responsibilities</h4>
+                  <ul class="check-list">
+                    {role.responsibilities.map((item) => <li><Icon name="check" size={15} /> {item}</li>)}
+                  </ul>
+                </div>
+                <div class="career-block">
+                  <h4>Pay &amp; grade</h4>
+                  <p>As per the recruitment circular dated 14 October 2026 (qualification, pay and grade).</p>
+                </div>
+                <div class="career-actions">
+                  <a class="btn btn-primary btn-sm" href={`/notices/?notice=${role.circular}`}>
+                    Read recruitment notice <Icon name="arrow-up-right" size={14} />
+                  </a>
+                  <span class="panel-note" style="margin-top:0">Applications are accepted only as per the official circular. This portal does not accept job applications online.</span>
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="panel-note" style="margin-top:14px">
+        Vacancies are shown for information and may change. Obtain the official circular from the college
+        administration or notice board before applying.
+      </p>
+    </div>
+  </section>
+
+  <!-- LEGAL -->
+  <section class="section" id="legal">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Legal &amp; compliance"
+        title="Privacy, terms &amp; accessibility"
+        desc="This portal is a static demonstration. Here is how it handles your data, the terms on which information is provided, and the accessibility commitments we design to."
+      />
+
+      <div class="legal-shell" data-tabs="legal" data-reveal>
+        <div class="tab-bar" role="tablist" aria-label="Legal information">
+          <button class="tab-btn" type="button" role="tab" data-tab="privacy" aria-selected="true"><Icon name="shield" size={15} /> Privacy policy</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="terms" aria-selected="false"><Icon name="file-text" size={15} /> Terms of use</button>
+          <button class="tab-btn" type="button" role="tab" data-tab="accessibility" aria-selected="false"><Icon name="heart" size={15} /> Accessibility</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel" role="tabpanel" data-tab-panel="privacy">
+            <div class="legal-body">
+              <h3>{legal.privacy.title}</h3>
+              {legal.privacy.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" data-tab-panel="terms" hidden>
+            <div class="legal-body">
+              <h3>{legal.terms.title}</h3>
+              {legal.terms.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" data-tab-panel="accessibility" hidden>
+            <div class="legal-body">
+              <h3>{legal.accessibility.title}</h3>
+              {legal.accessibility.paragraphs.map((p) => <p>{p}</p>)}
+              <div class="hero-actions" style="margin-top:18px">
+                <a class="btn btn-ghost btn-sm" href="/about/#contact"><Icon name="mail" size={15} /> Accessibility feedback</a>
+                <a class="btn btn-ghost btn-sm" href="/directory/">Browse the directory</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="panel-note" style="margin-top:14px">Last reviewed: December 2026. For official institutional policies, contact the AMCJ administration.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <div>
+          <span class="eyebrow">Stay connected</span>
+          <h2>There is always something happening at AMCJ.</h2>
+          <p>Follow campus updates, explore the academic hub, or get in touch with the administration and Alumni Association.</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-light" href="/hospital/#events">News &amp; events <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-outline-light" href="/about/#contact">Contact AMCJ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="media-data" set:html={mediaJson} />
+</BaseLayout>
