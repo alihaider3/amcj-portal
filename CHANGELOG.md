@@ -1,5 +1,23 @@
 # AMCJ Portal — Version History
 
+## v23.1 — Glass Aurora refinements (footer, filters & menu)
+**Date:** 28 December 2026
+
+Follow-up to v23 with three requested fixes.
+
+### What changed
+- **Smaller footer:** compacted paddings, gaps, font sizes and the brand block on every breakpoint. Footer height went from **410px → 337px** on desktop and **1173px → 721px** on mobile (brand row on top, link columns side by side in 2 columns, contact row below).
+- **Animated category filters:** switching category (notices, departments, events, gallery, question bank, e-library, home notice board, directory) now plays a staggered fade-up entrance (`filterIn`, 45ms per card) on every visible card. The active filter pill animates in a frosted glass pill bar. Respects reduced-motion.
+- **New mobile menu:** the menu now drops down **below the moving notice ticker** (instead of a right-side drawer), as a frosted glass panel with links in **2 columns on phones and 3 columns on tablets**, staggered link entrance, Search/Theme tools and the Foreign Student Desk CTA. Escape, backdrop tap and link clicks close it.
+
+### Verified
+- Layout audit across all 9 pages at 320–1280px: **0 overflow/clipping issues**.
+- Filter audit: counts unchanged (departments 17→9/10/9/7, notices 6→3/2/1, gallery, papers, events all correct) with the animation playing.
+- Real-browser checks: dropdown opens below header at 390px (2 cols) and 768px (3 cols), Escape closes, drawer/search/theme/phase tabs all still pass.
+- `npm run check`: **0 errors, 0 warnings, 0 hints**. Build: **9 pages**.
+
+---
+
 ## v23 — Glass Aurora Edition
 **Date:** 28 December 2026
 

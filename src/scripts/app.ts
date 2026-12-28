@@ -327,14 +327,24 @@ function closeDrawerImmediate() {
 function openDrawer() {
   const drawer = document.getElementById('mobile-drawer');
   if (!drawer) return;
-  document.getElementById('header-sticky')?.classList.remove('is-hidden');
+  const header = document.getElementById('header-sticky');
+  header?.classList.remove('is-hidden');
   drawerLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  // Drop-down menu opens right below the sticky header (navbar + notice ticker).
+  if (header) {
+    const bottom = Math.ceil(header.getBoundingClientRect().bottom);
+    if (bottom > 0) drawer.style.setProperty('--drawer-top', `${bottom + 8}px`);
+  }
   drawer.classList.add('is-open');
   drawer.setAttribute('aria-hidden', 'false');
   isDrawerOpen = true;
   document.querySelectorAll('[data-menu-toggle]').forEach((btn) => btn.setAttribute('aria-expanded', 'true'));
   updateScrollLock();
-  setTimeout(() => drawer.querySelector('.drawer-head .btn-icon')?.focus({ preventScroll: true }), 80);
+  setTimeout(() => {
+    let target = drawer.querySelector('.drawer-head .btn-icon');
+    if (!target || target.offsetParent === null) target = drawer.querySelector('.drawer-link, .drawer-tool');
+    if (target instanceof HTMLElement) target.focus({ preventScroll: true });
+  }, 80);
 }
 
 /* --------------------------------------------------------------------------
@@ -893,6 +903,19 @@ function handleInitialHash(signal) {
    Simple filter groups
    -------------------------------------------------------------------------- */
 
+/* Staggered entrance animation for category filter changes. */
+function animateFilterItems(items) {
+  if (prefersReducedMotion()) return;
+  const visible = items.filter((item) => item && !item.hidden);
+  visible.forEach((item) => {
+    item.classList.remove('filter-in');
+    item.style.setProperty('--fi', String(Math.min(visible.indexOf(item), 12)));
+  });
+  // Single reflow so every animation restarts together.
+  void document.body.offsetWidth;
+  visible.forEach((item) => item.classList.add('filter-in'));
+}
+
 function initSimpleFilters(add, signal) {
   const bars = Array.from(document.querySelectorAll('[data-filter-group]'));
   const groupState = new Map();
@@ -932,6 +955,8 @@ function initSimpleFilters(add, signal) {
       state.active = button.dataset.filter || 'all';
       bar.querySelectorAll('[data-filter]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn === button)));
       applyGroup(group);
+      const items = Array.from(document.querySelectorAll(`[data-filter-item][data-group="${group}"]`));
+      animateFilterItems(items);
     });
     const search = document.querySelector(`[data-filter-search="${group}"]`);
     if (search) {
@@ -1769,6 +1794,7 @@ function initHome(add, signal) {
           btn.setAttribute('aria-pressed', String(isActive));
         });
         applyNoticeFilter();
+        animateFilterItems(noticeItems);
       });
     });
     applyNoticeFilter();
@@ -1883,6 +1909,7 @@ function initNotices(add, signal) {
     state.category = button.dataset.noticeFilter || 'all';
     filterBar.querySelectorAll('[data-notice-filter]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn === button)));
     apply();
+    animateFilterItems(cards);
   }, { signal });
 
   add(searchInput, 'input', () => {
@@ -2553,6 +2580,7 @@ function initDirectory(add, signal) {
       activeGroup = button.dataset.dirFilter || 'all';
       filterBar.querySelectorAll('[data-dir-filter]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn === button)));
       apply();
+      animateFilterItems(cards);
     });
   }
 
