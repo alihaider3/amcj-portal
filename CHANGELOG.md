@@ -1,5 +1,19 @@
 # AMCJ Portal — Version History
 
+## v23.4 — Motto removed, hospital under-construction status & borderless hero/cards
+**Date:** 28 December 2026
+
+### Changes
+- **Motto removed:** deleted the "Motto: Towards Excellence" pill from the home hero and the Motto card from the About history section. The hero reel controls now sit cleanly at the top-right with no empty space.
+- **Hospital status:** the 500-bedded hospital is now labelled **(under construction)** in the home "At a Glance" clinical training card, About institutional facts and history timeline, Hospital page hero/meta description, and search/navigation descriptions.
+- **Cleaner cards:** removed the thin edge border from the home hero card, inner-page hero cards and the "At a Glance" cards (kept the glass fill, radius and soft shadow).
+
+### Verified
+- No "Motto" labels remain in the built pages.
+- `npm run check`: 0 errors, 0 warnings, 0 hints · build: 9 pages.
+
+---
+
 ## v23.3 — Contact icons & map overlay fixes
 **Date:** 28 December 2026
 
