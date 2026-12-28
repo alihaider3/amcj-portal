@@ -1463,11 +1463,26 @@ body.no-scroll .site-header {
 }
 
 .icon-tile {
+  display: inline-grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 12px;
   background: var(--primary-soft);
   color: var(--primary);
+}
+
+.icon-tile .icon {
+  display: block;
+}
+
+/* The tile is a <span> inside .contact-item, where a generic
+   `.contact-item span { display: block }` rule would otherwise
+   push the icon to the top-left corner. Keep it perfectly centered. */
+.contact-item > .icon-tile {
+  display: inline-grid;
+  place-items: center;
+  margin-top: 0;
 }
 
 .icon-tile.brass {
@@ -1478,6 +1493,95 @@ body.no-scroll .site-header {
 .icon-tile.ink {
   background: rgba(255, 255, 255, 0.1);
   color: #cfe9de;
+}
+
+/* Location map: the map itself fills the card; the label is a slim
+   frosted bar pinned to the bottom edge so it never blocks the view. */
+.map-card {
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.map-card > svg {
+  overflow: hidden;
+}
+
+.map-pin-label {
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 10px 24px -14px rgba(0, 54, 41, 0.35);
+}
+
+.map-pin-label > div {
+  min-width: 0;
+}
+
+.map-pin-label strong {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.map-pin-label span {
+  margin-top: 1px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.map-pin-label .btn {
+  flex: none;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .map-card {
+    min-height: 256px;
+  }
+}
+
+/* Phones: keep the map label to a single slim row so the map stays visible */
+@media (max-width: 479px) {
+  .map-pin-label {
+    gap: 6px;
+    padding: 7px 8px;
+  }
+
+  .map-pin-label > div {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .map-pin-label strong {
+    display: block;
+    font-size: 11px;
+    line-height: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .map-pin-label span {
+    display: none;
+  }
+
+  .map-pin-label .btn {
+    min-height: 36px;
+    padding: 5px 9px;
+    gap: 4px;
+    font-size: 11px;
+  }
 }
 
 /* Inner surfaces should be subtle solid tiles, not nested glass */

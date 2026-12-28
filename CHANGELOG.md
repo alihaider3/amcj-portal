@@ -1,5 +1,19 @@
 # AMCJ Portal — Version History
 
+## v23.3 — Contact icons & map overlay fixes
+**Date:** 28 December 2026
+
+### Fixes (About page contact section)
+- **Contact icons are now centered** in their tiles on phone and desktop. A generic `.contact-item span { display: block }` rule was overriding the icon tile's grid centering, pushing the map-pin, phone, mail and clock icons to the top-left corner. Added a dedicated `.contact-item > .icon-tile` rule; measured icon offset is now exactly `0, 0` at every width.
+- **"Open in Maps" no longer blocks the map.** The label card is now a slim frosted bar pinned to the bottom edge, and the map illustration fills the card (`preserveAspectRatio="slice"`). On phones the bar is a single compact row (~52px, about 22% of the map instead of covering most of it), with the subtitle hidden under 480px so the map stays visible at 320px too.
+
+### Verified
+- Contact icon centers: `dx 0, dy 0` on mobile, desktop and dark mode.
+- Map card 240px tall; label bar 52px at 320/360/390px (22% coverage), no horizontal overflow.
+- Layout audit all 9 pages 320–1280px: **0 issues** · `npm run check`: 0 errors · build: 9 pages.
+
+---
+
 ## v23.2 — Menu & ticker fixes
 **Date:** 28 December 2026
 
