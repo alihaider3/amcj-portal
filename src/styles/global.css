@@ -2364,6 +2364,8 @@ button.chip {
 
 .phase-detail-media {
   position: relative;
+  width: 100%;
+  min-width: 0;
   min-height: 240px;
   border-radius: 22px;
   overflow: hidden;
@@ -2609,6 +2611,8 @@ button.chip {
   flex-wrap: wrap;
   gap: 10px;
   flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* --------------------------------------------------------------------------
@@ -6833,7 +6837,7 @@ button.video-poster {
   .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .phase-pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-grid { grid-template-columns: minmax(0, 1fr); }
-  .phase-detail-media { min-height: 200px; aspect-ratio: 16 / 8; }
+  .phase-detail-media { min-height: 190px; aspect-ratio: 16 / 8; }
   .notice-grid { grid-template-columns: minmax(0, 1fr); }
   .person-list { grid-template-columns: minmax(0, 1fr); }
   .fact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -6927,7 +6931,9 @@ button.video-poster {
   .accordion-body { padding: 0 16px 16px; }
   .banner-glow { width: 260px; height: 260px; }
   .cta-band { padding: 24px 20px; border-radius: 22px; }
+  .cta-band-actions { width: 100%; }
   .cta-band-actions .btn { flex: 1 1 auto; }
+  .footer-bottom { padding-right: 52px; }
   .apply-card { padding: 18px 16px; border-radius: 20px; }
   .prospectus-layout { grid-template-columns: minmax(0, 1fr); }
   .dir-search-row .select-wrap { flex: 1 1 100%; }
