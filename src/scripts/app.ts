@@ -249,7 +249,10 @@ function openModalEl(modal, focusSelector = null) {
   modal.hidden = false;
   modal.setAttribute('aria-hidden', 'false');
   activeModalId = modal.id;
-  requestAnimationFrame(() => modal.classList.add('is-open'));
+  requestAnimationFrame(() => {
+    modal.classList.add('is-open');
+    updateScrollLock();
+  });
   updateScrollLock();
   setTimeout(() => {
     if (!modal.classList.contains('is-open')) return;
@@ -420,6 +423,7 @@ function openSearch() {
   const modal = document.getElementById('search-modal');
   const input = document.getElementById('search-input');
   if (!modal || !input) return;
+  if (isDrawerOpen) closeDrawerImmediate();
   if (!searchEntries.length) loadSearchIndex();
   if (activeModalId === 'detail-modal') {
     closeModalEl(document.getElementById('detail-modal'));
@@ -1622,6 +1626,24 @@ function initGlobalDelegation(add, signal) {
       else if (event.target.classList?.contains('modal-backdrop')) closeModalEl(modal);
     });
   });
+
+  // Pointer spotlight on frosted cards (matches the glass-card demo).
+  const SPOT_CARDS = '.glass-card, .about-card, .media-card, .home-event-card, .home-leader-card';
+  add(
+    document,
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch' || prefersReducedMotion()) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const card = target.closest(SPOT_CARDS);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--y', `${event.clientY - rect.top}px`);
+    },
+    { passive: true }
+  );
 }
 
 /* --------------------------------------------------------------------------

@@ -42,16 +42,13 @@ export interface NavItem {
   mega?: { title: string; intro: string; links: MegaLink[] };
 }
 
-// Primary navigation mirrors the reference front-page design.
+// Primary navigation mirrors the reference front-page design (5 clean links).
 export const nav: NavItem[] = [
   { label: 'About', href: '/about/' },
-  { label: 'Departments', href: '/hospital/#departments' },
   { label: 'MBBS Syllabus', href: '/academics/#curriculum' },
   { label: 'Notices', href: '/notices/' },
   { label: 'Hospital', href: '/hospital/#hospital' },
   { label: 'Events', href: '/hospital/#events' },
-  { label: 'Contact', href: '/about/#contact' },
-  { label: 'All pages', href: '/directory/' },
 ];
 
 export const quickFacts = [
