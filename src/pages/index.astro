@@ -73,7 +73,7 @@ const departments = [
 const leaderRole = (id: string, role: string) => (id === 'leader-chairman' ? `${role} • GOC, 55 INF DIV` : role.toUpperCase());
 ---
 
-<BaseLayout description="Army Medical College Jashore (AMCJ) — Towards Excellence. Explore the MBBS curriculum, admission notices, Foreign Student Desk, 500-bedded teaching hospital, leadership and campus events.">
+<BaseLayout description="Army Medical College Jashore (AMCJ) — Towards Excellence. Explore the MBBS curriculum, admission notices, Foreign Student Desk, 500-bedded teaching hospital (under construction), leadership and campus events.">
   <!-- HERO: cinematic campus tile with fluid motion -->
   <section class="home-hero">
     <div class="container">
@@ -311,11 +311,15 @@ const leaderRole = (id: string, role: string) => (id === 'leader-chairman' ? `${
     <div class="container">
       <div class="hospital-band glass-card" data-reveal>
         <div class="hospital-band-copy">
-          <span class="mono home-mono-note">TEACHING HOSPITAL &amp; DEPARTMENTS</span>
-          <h2>500-Bedded Army Medical College Hospital Jashore</h2>
+          <div class="hospital-band-head">
+            <span class="mono home-mono-note">TEACHING HOSPITAL &amp; DEPARTMENTS</span>
+            <span class="tag tag-admission">Under Construction</span>
+          </div>
+          <h2>500-Bedded Army Medical College Hospital Jashore (under construction)</h2>
           <p>
             Foundation stone inaugurated by the Chief of Army Staff, expanding bedside clinical training across
-            11 core academic and clinical departments.
+            11 core academic and clinical departments. The 500-bedded hospital complex is currently under
+            construction.
           </p>
           <div class="dept-pills">
             {departments.map((dept) => <a href="/hospital/#departments" class="dept-pill">{dept}</a>)}

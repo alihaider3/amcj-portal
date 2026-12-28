@@ -25,7 +25,7 @@ const wardCards = [
     eyebrow="500-bedded teaching hospital (under construction)"
     titleHtml="Army Medical College <span class='grad'>Hospital Jashore</span>"
     current="Hospital"
-    lead="Foundation stone inaugurated by the Chief of Army Staff, the teaching hospital delivers specialised inpatient, ICU, surgical and outpatient care alongside bedside MBBS clinical training."
+    lead="Foundation stone inaugurated by the Chief of Army Staff, the 500-bedded teaching hospital is currently under construction and will deliver specialised inpatient, ICU, surgical and outpatient care alongside bedside MBBS clinical training."
     image={images['hospital-campus']}
     imageAlt="The 500-bedded Army Medical College Hospital Jashore complex"
     imageKicker="Teaching hospital · Jashore Cantonment"
@@ -46,14 +46,15 @@ const wardCards = [
   <section class="section section-top-0" id="hospital">
     <div class="container">
       <SectionHeading
-        eyebrow="Clinical care &amp; training"
+        eyebrow="Clinical care &amp; training · Under construction"
         title="Where clinical learning happens at the bedside"
-        desc="The hospital brings together inpatient wards, critical care, modular operating theatres and outpatient services — all within the Jashore Cantonment campus."
+        desc="The 500-bedded hospital complex is currently under construction. Once complete it will bring together inpatient wards, critical care, modular operating theatres and outpatient services — all within the Jashore Cantonment campus."
       />
       <div class="hospital-ward-grid">
         {
           wardCards.map((ward, i) => (
             <article class="ward-card" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="tag tag-admission ward-status">Under Construction</span>
               <span class="mono">{ward.mono}</span>
               <strong>{ward.title}</strong>
               <span>{ward.text}</span>
@@ -80,7 +81,7 @@ const wardCards = [
       <SectionHeading
         eyebrow="Academic &amp; clinical departments"
         title="All departments (11)"
-        desc="Filter by pre-clinical, para-clinical, clinical or community medicine, then open a department for its facilities and learning opportunities."
+        desc="The teaching hospital and its departments are under construction. Filter by pre-clinical, para-clinical, clinical or community medicine, then open a department for its planned facilities and learning opportunities."
       />
 
       <div class="notice-toolbar" data-reveal>
@@ -110,7 +111,10 @@ const wardCards = [
             >
               <div class="dept-card-head">
                 <span class="icon-tile"><Icon name={dept.icon} size={21} /></span>
-                <span class="tag tag-academic">{dept.beds || dept.group}</span>
+                <span class="dept-card-tags">
+                  <span class="tag tag-admission">Under Construction</span>
+                  <span class="tag tag-academic">{dept.beds || dept.group}</span>
+                </span>
               </div>
               <h3>{dept.name}</h3>
               <span class="dept-tagline">{dept.tagline}</span>
@@ -229,7 +233,7 @@ const wardCards = [
       <div class="cta-band" data-reveal>
         <div>
           <span class="eyebrow">Learn with us</span>
-          <h2>Train at a teaching hospital built around bedside learning.</h2>
+          <h2>Train at a teaching hospital (under construction) built around bedside learning.</h2>
           <p>Explore the five-year MBBS curriculum, check admission notices, or contact the administration for hospital and academic inquiries.</p>
         </div>
         <div class="cta-band-actions">

@@ -1,5 +1,19 @@
 # AMCJ Portal — Version History
 
+## v23.5 — Under-construction status on teaching hospital & department cards
+**Date:** 28 December 2026
+
+### Changes
+- **Home teaching hospital card:** added an "Under Construction" badge, appended "(under construction)" to the heading, and added a sentence noting the 500-bedded complex is currently under construction.
+- **Hospital page:** added "Under Construction" badges to all 4 hospital ward cards and all 11 department cards (with wrapping tag layout), and marked the overview section, department section description, hero lead and CTA band as under construction.
+- **About page:** marked the campus infrastructure description/paragraph as "(under construction)".
+- Build output contains 15 "Under Construction" badges on the hospital page.
+
+### Verified
+- `npm run check`: 0 errors, 0 warnings, 0 hints · build: 9 pages.
+
+---
+
 ## v23.4 — Motto removed, hospital under-construction status & borderless hero/cards
 **Date:** 28 December 2026
 
