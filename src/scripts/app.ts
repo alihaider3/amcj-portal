@@ -560,6 +560,22 @@ function initHeaderScroll(add) {
   const header = document.getElementById('header-sticky');
   const backToTop = document.getElementById('back-to-top');
   const scrollBar = document.getElementById('scroll-progress');
+
+  const syncHeaderHeight = () => {
+    if (!header) return;
+    const height = Math.ceil(header.getBoundingClientRect().height);
+    if (height > 0) document.documentElement.style.setProperty('--header-height', `${height}px`);
+  };
+  syncHeaderHeight();
+  add(window, 'resize', syncHeaderHeight, { passive: true });
+  add(window, 'load', syncHeaderHeight);
+  document.fonts?.ready.then(syncHeaderHeight).catch(() => {});
+  if (header && typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(syncHeaderHeight);
+    observer.observe(header);
+    add.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
+
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset;
     header?.classList.toggle('is-scrolled', y > 12);
@@ -1654,6 +1670,7 @@ function initPhaseSwitchers(add, signal) {
       tabs.forEach((tab) => {
         const selected = tab.dataset.phaseTab === matched;
         tab.setAttribute('aria-selected', String(selected));
+        tab.classList.toggle('is-active', selected);
         tab.setAttribute('tabindex', selected ? '0' : '-1');
         if (selected && focus) tab.focus({ preventScroll: true });
       });
