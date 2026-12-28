@@ -49,7 +49,7 @@ Other generated files: `/sitemap-index.xml`, `/sitemap-0.xml`, `/robots.txt` (ge
 
 - **Design system** — reference-matched layer in `reference.css`: CSS custom properties for light/dark themes, Source Serif 4 display headings + Space Grotesk + Inter + IBM Plex Mono loaded from local WOFF2 files, animated aurora blobs, solid white/tinted surface containers matching the reference (translucent tinting only on photo overlays such as hero chips and captions), brass accent rings and tonal surfaces.
 - **Tailwind CSS v4** — available as a utility layer (`src/styles/tailwind.css` + `@tailwindcss/vite`) with shared brand tokens (`amcj-forest`, `amcj-brass`, `amcj-sage`, fonts); the existing bespoke design layer is kept as plain CSS so the reference layout stays pixel-consistent.
-- **Official emblem** — the real AMCJ crest (Bengali ring inscription, maroon roundel with Rod of Asclepius, gold laurel and ribbon) is shown transparently — no badge, white circle or padding — in the header, mobile drawer and footer via `BrandMark.astro`, and used for the favicon, Apple touch icon and social preview. The clean 1024 px transparent master is kept at `design/logo-source.png`; `public/logo.png` (512 px), `favicon.png`, `apple-touch-icon.png` and `og-cover.jpg` are generated from it.
+- **Official emblem** — the real AMCJ crest (Bengali ring inscription, maroon roundel with Rod of Asclepius, gold laurel and ribbon) is shown in the header, mobile drawer and footer via `BrandMark.astro`, and used for the favicon, Apple touch icon and social preview. The source was the official 300 px `LogoM.png`/`Logo.jpg` from amcj.edu.bd; it was upscaled, denoised, colour-lifted, sharpened and matted with a clean transparent background (decontaminated edges, no white halo on dark surfaces).
 - **Icons** — zero-dependency inline SVG `Icon.astro` set in a Heroicons-style 24px stroke grid (no icon font or runtime request).
 - **Images** — local WebP files; the hero uses the reference campus image; inner pages use the matching campus, anatomy lab, auditorium and hospital assets. Unsplash/Fontshare can be added later, but nothing is fetched from a third party at runtime.
 - **Theme** — light mode by default, dark mode toggle persisted in `localStorage` with `prefers-color-scheme` as the first-visit fallback. A tiny inline head script sets the theme before first paint to avoid flashing.
@@ -70,7 +70,6 @@ Other generated files: `/sitemap-index.xml`, `/sitemap-0.xml`, `/robots.txt` (ge
 amcj-portal/
 ├─ astro.config.mjs        # Static output, SITE_URL, Tailwind Vite plugin, sitemap, passthrough image service
 ├─ GUIDE.md                # Beginner guide: GitHub version control + Cloudflare Pages hosting
-├─ design/logo-source.png  # Transparent 1024 px master emblem (not published to the site)
 ├─ .node-version           # Node 20 for Cloudflare Pages / CI
 ├─ .github/workflows/ci.yml # Runs npm ci, check and build on every push / PR
 ├─ public/
@@ -172,7 +171,7 @@ Upload the contents of `dist/` to Cloudflare Pages, S3 + CloudFront, nginx, Apac
 
 - Design language & content brief: Stitch design package / front-page reference for AMCJ.
 - Reference hero campus image: supplied with the front-page reference; additional campus/hospital, leadership and event photographs: public pages of [amcj.edu.bd](https://amcj.edu.bd).
-- Official AMCJ emblem: transparent master supplied for this project (`design/logo-source.png`); derived favicon, Apple touch icon and social cover are generated from it.
+- Official AMCJ emblem: `LogoM.png` / `Logo.jpg` from [amcj.edu.bd](https://amcj.edu.bd), enhanced for web use.
 - Fonts: Source Serif 4, Inter, Space Grotesk and IBM Plex Mono (SIL Open Font License), self-hosted as local WOFF2 files.
 - Icons: custom inline SVG set following the Heroicons 24px outline style.
 - Built with [Astro](https://astro.build) and `@astrojs/sitemap`.
